@@ -1,6 +1,9 @@
 .hero {
-  /* 넓은 화면 높이 450px. 내용이 더 길어지면 잘리지 않게 min-height 로 둔다 */
-  min-height: 450px;
+  /* CTA 버튼을 이 영역의 오른쪽 아래에 놓기 위한 기준 */
+  position: relative;
+  /* 높이: 화면 높이의 60% (넓은 화면, 좁은 화면 모두).
+     내용이 더 길어지면 잘리지 않게 min-height 로 둔다 */
+  min-height: 60vh;
   display: flex;
   align-items: center;
   background: linear-gradient(135deg, #fff4e6 0%, #ffe3e3 100%);
@@ -20,13 +23,20 @@
   color: #222;
 }
 
+/* 서브 카피: 원래 17px 의 130% 크기, 자간 -1px */
 .hero-desc {
-  margin: 0 0 28px;
-  font-size: 17px;
+  margin: 0;
+  font-size: calc(17px * 1.3);
+  letter-spacing: -1px;
   color: #555;
 }
 
+/* CTA 버튼: key visual 영역의 오른쪽 아래.
+   넓은 화면에서는 본문 폭(1080px)의 오른쪽 끝에 맞추고, 좁으면 화면 끝에서 16px 띄운다 */
 .hero-btn {
+  position: absolute;
+  right: max(16px, calc((100% - 1080px) / 2 + 16px));
+  bottom: 40px;
   padding: 12px 22px;
   border: none;
   border-radius: 8px;
@@ -36,27 +46,30 @@
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.2s;
 }
 
+/* 마우스를 올리면 배경색이 조금 어두워진다 */
 .hero-btn:hover {
-  background: #d9480f;
+  background: #c2410c;
 }
 
 @media (max-width: 600px) {
-  /* 좁은 화면 높이: 화면 높이의 65% */
-  .hero {
-    min-height: 65vh;
-  }
-
+  /* 아래쪽 여백을 넉넉히 두어 글자가 버튼과 겹치지 않게 한다 */
   .hero-inner {
-    padding: 48px 16px;
+    padding: 48px 16px 104px;
   }
 
   .hero-title {
     font-size: 26px;
   }
 
+  /* 원래 15px 의 130% 크기 */
   .hero-desc {
-    font-size: 15px;
+    font-size: calc(15px * 1.3);
+  }
+
+  .hero-btn {
+    bottom: 24px;
   }
 }

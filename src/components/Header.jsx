@@ -1,48 +1,88 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/Header.css'
 
 // 메뉴 화면은 아직 없어서, 눌러도 이동하지 않는 버튼으로 둔다.
 const menus = ['상품 목록', '주문하기', '관리자']
 
+// 유틸리티 메뉴도 아직 화면이 없어서 이동하지 않는 버튼으로 둔다.
+const utilityMenus = ['로그인', '회원가입', '장바구니']
+
 function Header() {
   // 좁은 화면에서 메뉴가 펼쳐져 있는지 여부 (넓은 화면에서는 쓰이지 않는다)
   const [isOpen, setIsOpen] = useState(false)
 
+  // drawer 가 열려 있는 동안 body 에 표시를 붙여, 뒤쪽 페이지가 스크롤되지 않게 한다.
+  // (실제로 스크롤을 막는 규칙은 Header.css 의 좁은 화면 부분에 있다)
+  useEffect(() => {
+    document.body.classList.toggle('is-drawer-open', isOpen)
+    // Header 가 화면에서 사라질 때 표시가 남지 않도록 지운다
+    return () => document.body.classList.remove('is-drawer-open')
+  }, [isOpen])
+
   return (
     <header className="header">
-      <div className="header-inner">
+      {/* 윗줄: 로고(왼쪽)와 유틸리티 메뉴(오른쪽) */}
+      <div className="header-top">
         <Link to="/" className="header-logo">
           미니 쇼핑몰
         </Link>
+        <div className="header-right">
+          <ul className="header-utility">
+            {utilityMenus.map((menu) => (
+              <li key={menu}>
+                <button type="button" className="header-utility-item">
+                  {menu}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            className="header-toggle"
+            aria-label={isOpen ? '메뉴 닫기' : '메뉴 열기'}
+            aria-expanded={isOpen}
+            aria-controls="header-nav"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            <span className="header-toggle-bar"></span>
+            <span className="header-toggle-bar"></span>
+            <span className="header-toggle-bar"></span>
+          </button>
+        </div>
+      </div>
+
+      {/* 어두운 배경(overlay): 좁은 화면에서 drawer 가 열릴 때만 보이고, 누르면 닫힌다 */}
+      <div
+        className={isOpen ? 'header-overlay is-open' : 'header-overlay'}
+        onClick={() => setIsOpen(false)}
+      ></div>
+
+      {/* 아랫줄: GNB(가운데 정렬). 좁은 화면에서는 drawer 가 된다 */}
+      <nav
+        id="header-nav"
+        className={isOpen ? 'header-nav is-open' : 'header-nav'}
+      >
+        {/* drawer 가 햄버거 버튼을 덮으므로, drawer 안에 닫기 버튼을 둔다 */}
         <button
           type="button"
-          className="header-toggle"
-          aria-label={isOpen ? '메뉴 닫기' : '메뉴 열기'}
-          aria-expanded={isOpen}
-          aria-controls="header-nav"
-          onClick={() => setIsOpen(!isOpen)}
+          className="header-close"
+          aria-label="메뉴 닫기"
+          onClick={() => setIsOpen(false)}
         >
-          <span className="header-toggle-bar"></span>
-          <span className="header-toggle-bar"></span>
-          <span className="header-toggle-bar"></span>
+          ×
         </button>
-        <nav
-          id="header-nav"
-          className={isOpen ? 'header-nav is-open' : 'header-nav'}
-        >
-          {menus.map((menu) => (
-            <button
-              key={menu}
-              type="button"
-              className="header-menu"
-              onClick={() => setIsOpen(false)}
-            >
-              {menu}
-            </button>
-          ))}
-        </nav>
-      </div>
+        {menus.map((menu) => (
+          <button
+            key={menu}
+            type="button"
+            className="header-menu"
+            onClick={() => setIsOpen(false)}
+          >
+            {menu}
+          </button>
+        ))}
+      </nav>
     </header>
   )
 }

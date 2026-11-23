@@ -6,11 +6,12 @@
   border-bottom: 1px solid #e5e5e5;
 }
 
-.header-inner {
+/* 윗줄: 로고와 유틸리티 메뉴를 양끝으로 정렬 */
+.header-top {
   max-width: 1080px;
   margin: 0 auto;
   padding: 0 16px;
-  height: calc(var(--header-height) - 1px);
+  height: var(--header-top-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -24,17 +25,52 @@
   white-space: nowrap;
 }
 
-.header-nav {
+.header-right {
   display: flex;
+  align-items: center;
   gap: 4px;
 }
 
-.header-menu {
-  padding: 8px 10px;
+/* 유틸리티 메뉴: 로그인, 회원가입, 장바구니 */
+.header-utility {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header-utility-item {
+  padding: 6px 8px;
   border: none;
   background: none;
   font: inherit;
-  font-size: 15px;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.header-utility-item:hover {
+  color: #222;
+}
+
+/* 아랫줄: GNB 를 가운데 정렬, 메뉴 간격 16px */
+.header-nav {
+  height: var(--gnb-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.header-menu {
+  padding: 8px 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
   color: #555;
   cursor: pointer;
   white-space: nowrap;
@@ -64,31 +100,84 @@
   background: #222;
 }
 
-/* 좁은 화면(600px 이하): 메뉴를 아이콘으로 접고, 누르면 아래로 펼친다 */
+/* overlay 와 drawer 닫기 버튼: 넓은 화면에서는 숨긴다 */
+.header-overlay,
+.header-close {
+  display: none;
+}
+
+/* 좁은 화면(600px 이하): 메뉴를 아이콘으로 접고, 누르면 오른쪽에서 drawer 가 밀려 나온다 */
 @media (max-width: 600px) {
   .header-toggle {
     display: flex;
   }
 
+  /* drawer 가 열려 있으면 뒤쪽 페이지 스크롤을 막는다.
+     좁은 화면 안에만 두어서, 열린 채로 화면을 넓혀도 스크롤이 막히지 않는다 */
+  body.is-drawer-open {
+    overflow: hidden;
+  }
+
+  /* 어두운 배경: 화면 전체를 덮고, 열릴 때 서서히 나타난다 */
+  .header-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+  }
+
+  .header-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* drawer: 평소에는 화면 오른쪽 밖에 숨어 있다가 열리면 안으로 들어온다 */
   .header-nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
+    position: fixed;
+    top: 0;
     right: 0;
+    z-index: 2;
+    width: 70vw;
+    height: 100vh;
     flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
     gap: 0;
-    padding: 8px 16px;
+    padding: 8px 24px;
+    border-top: none;
     background: #fff;
-    border-bottom: 1px solid #e5e5e5;
+    box-shadow: -4px 0 16px rgba(0, 0, 0, 0.15);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.3s, visibility 0.3s;
   }
 
   .header-nav.is-open {
-    display: flex;
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .header-close {
+    display: block;
+    align-self: flex-end;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 8px;
+    border: none;
+    background: none;
+    font-size: 28px;
+    line-height: 1;
+    color: #222;
+    cursor: pointer;
   }
 
   .header-menu {
     padding: 14px 0;
     text-align: left;
+    border-bottom: 1px solid #f0f0f0;
   }
 }

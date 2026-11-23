@@ -1,6 +1,16 @@
 :root {
-  /* Header 전체 높이(본문 60px + 아래 선 1px). 높이를 바꿀 때는 여기만 고친다 */
-  --header-height: 61px;
+  /* Header 높이. 높이를 바꿀 때는 여기만 고친다 */
+  --header-top-height: 60px; /* 윗줄: 로고 + 유틸리티 메뉴 */
+  --gnb-height: 56px; /* 아랫줄: GNB */
+  /* 전체 높이 = 윗줄 + GNB + 아래 선 1px */
+  --header-height: calc(var(--header-top-height) + var(--gnb-height) + 1px);
+}
+
+/* 좁은 화면에서는 GNB 가 drawer 로 빠지므로 윗줄만 남는다 */
+@media (max-width: 600px) {
+  :root {
+    --header-height: calc(var(--header-top-height) + 1px);
+  }
 }
 
 * {
