@@ -26,6 +26,7 @@
   border-radius: 12px;
   overflow: hidden;
   background: #fff;
+  cursor: pointer;
 }
 
 .product-card-image {
