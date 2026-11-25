@@ -4,6 +4,9 @@ import ProductCard from './ProductCard.jsx'
 import ProductModal from './ProductModal.jsx'
 import '../styles/ProductList.css'
 
+// 탭으로 보여 줄 카테고리 목록
+const CATEGORIES = ['전체', '생활', '주방', '문구']
+
 // id="product-list" : Hero banner 의 '상품 보러 가기' 버튼이 이동하는 위치
 function ProductList() {
   // 지금 상세 modal 로 보고 있는 상품 (없으면 null = modal 닫힘)
@@ -17,37 +20,64 @@ function ProductList() {
       ? products
       : products.filter((product) => product.category === category)
 
+  // 선택한 정렬 방법 ('default' 는 products.js 에 적힌 순서 그대로)
+  const [sort, setSort] = useState('default')
+  // sort() 는 원본을 바꾸므로 복사본([...])을 정렬한다
+  const sortedProducts = [...filteredProducts]
+  if (sort === 'price-asc') {
+    sortedProducts.sort((a, b) => a.price - b.price)
+  } else if (sort === 'price-desc') {
+    sortedProducts.sort((a, b) => b.price - a.price)
+  }
+
   return (
     <section id="product-list" className="product-list">
       <div className="product-list-inner">
         <h2 className="product-list-title">상품 목록</h2>
 
-        <div className="product-filter">
-          <label htmlFor="category-select" className="product-filter-label">
-            카테고리
-          </label>
+        <div className="product-toolbar">
+          <div className="product-tabs" role="tablist" aria-label="카테고리">
+            {CATEGORIES.map((name) => (
+              <button
+                key={name}
+                type="button"
+                role="tab"
+                aria-selected={category === name}
+                className={
+                  category === name ? 'product-tab product-tab-active' : 'product-tab'
+                }
+                onClick={() => setCategory(name)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+
           <select
-            id="category-select"
-            className="product-filter-select"
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
+            className="product-sort"
+            aria-label="정렬"
+            value={sort}
+            onChange={(event) => setSort(event.target.value)}
           >
-            <option value="전체">전체</option>
-            <option value="생활">생활</option>
-            <option value="주방">주방</option>
-            <option value="문구">문구</option>
+            <option value="default">기본순</option>
+            <option value="price-asc">낮은 가격순</option>
+            <option value="price-desc">높은 가격순</option>
           </select>
         </div>
 
-        <div className="product-grid">
-          {filteredProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onSelect={setSelectedProduct}
-            />
-          ))}
-        </div>
+        {sortedProducts.length === 0 ? (
+          <p className="product-empty">준비 중인 상품입니다.</p>
+        ) : (
+          <div className="product-grid">
+            {sortedProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onSelect={setSelectedProduct}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       {selectedProduct && (

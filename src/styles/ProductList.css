@@ -15,25 +15,53 @@
   color: #222;
 }
 
-.product-filter {
+.product-toolbar {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 16px;
 }
 
-.product-filter-label {
-  font-size: 15px;
-  color: #444;
-}
-
-.product-filter-select {
+.product-sort {
+  flex-shrink: 0;
   padding: 8px 12px;
   border: 1px solid #ccc;
   border-radius: 8px;
   background: #fff;
   font-size: 15px;
   color: #222;
+}
+
+.product-tabs {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.product-tab {
+  padding: 8px 16px;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 15px;
+  color: #444;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.product-tab:hover {
+  border-color: #e8590c;
+  color: #e8590c;
+}
+
+.product-tab-active,
+.product-tab-active:hover {
+  border-color: #e8590c;
+  background: #e8590c;
+  color: #fff;
 }
 
 .product-grid {
@@ -51,8 +79,28 @@
 }
 
 .product-card-image {
+  position: relative;
   aspect-ratio: 1 / 1;
   background: #e0e0e0;
+}
+
+.product-card-soldout {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #c92a2a;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.product-empty {
+  padding: 48px 0;
+  text-align: center;
+  font-size: 16px;
+  color: #777;
 }
 
 .product-card-body {
@@ -80,6 +128,17 @@
 }
 
 @media (max-width: 600px) {
+  /* 모바일: 탭 아래 줄, 오른쪽 끝에 정렬 상자 */
+  .product-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .product-sort {
+    align-self: flex-end;
+  }
+
   .product-list-inner {
     padding: 48px 16px;
   }
