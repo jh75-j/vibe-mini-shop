@@ -1,3 +1,4 @@
+import TopBanner from '../components/TopBanner.jsx'
 import Header from '../components/Header.jsx'
 import HeroBanner from '../components/HeroBanner.jsx'
 import ProductList from '../components/ProductList.jsx'
@@ -7,6 +8,7 @@ import FaqSection from '../components/FaqSection.jsx'
 function Home() {
   return (
     <>
+      <TopBanner />
       <Header />
       <HeroBanner />
       <ProductList />

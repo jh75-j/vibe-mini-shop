@@ -1,0 +1,48 @@
+/* Header 위의 띠배너: 일반 흐름이라 스크롤하면 위로 사라지고 Header 만 고정된다 */
+.top-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  /* 양쪽 여백을 같게 두어 글자가 가운데에 오고, 오른쪽 x 버튼과 겹치지 않게 한다 */
+  padding: 8px 48px;
+  background: #e8590c;
+}
+
+.top-banner-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  /* 글자가 두 줄로 넘어가지 않게 한다 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-banner-close {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+  color: #fff;
+  cursor: pointer;
+}
+
+.top-banner-close:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  .top-banner-text {
+    font-size: 13px;
+  }
+}
