@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import '../styles/ProductModal.css'
 
 // 상품 상세 정보를 보여 주는 modal
@@ -21,6 +21,9 @@ function ProductModal({ product, onClose }) {
   }, [onClose])
 
   const soldOut = product.stock === 0
+
+  // 고른 수량 (처음은 1). modal 을 닫으면 컴포넌트가 사라지므로 다시 열면 1부터 시작한다
+  const [quantity, setQuantity] = useState(1)
 
   // 어두운 배경(바깥)을 눌렀을 때만 닫는다. modal 안쪽을 눌러서는 닫히지 않는다.
   function handleBackdropClick(event) {
@@ -63,6 +66,38 @@ function ProductModal({ product, onClose }) {
             )}
           </p>
           <p className="modal-description">{product.description}</p>
+
+          {/* 수량 선택: 1 ~ 재고 수량 사이에서만 바꿀 수 있다 */}
+          <div className="modal-qty">
+            <button
+              type="button"
+              className="modal-qty-button"
+              aria-label="수량 줄이기"
+              disabled={soldOut || quantity <= 1}
+              onClick={() => setQuantity(quantity - 1)}
+            >
+              -
+            </button>
+            <span className="modal-qty-number" aria-live="polite">
+              {quantity}
+            </span>
+            <button
+              type="button"
+              className="modal-qty-button"
+              aria-label="수량 늘리기"
+              disabled={soldOut || quantity >= product.stock}
+              onClick={() => setQuantity(quantity + 1)}
+            >
+              +
+            </button>
+          </div>
+          {soldOut ? (
+            <p className="modal-qty-soldout">품절된 상품입니다.</p>
+          ) : (
+            <p className="modal-total">
+              합계 {(product.price * quantity).toLocaleString('ko-KR')}원
+            </p>
+          )}
 
           <button type="button" className="modal-close" onClick={onClose}>
             닫기

@@ -1,12 +1,15 @@
-/* Header 위의 띠배너: 일반 흐름이라 스크롤하면 위로 사라지고 Header 만 고정된다 */
+/* Header 위의 띠배너: 스크롤해도 맨 위에 고정되고, Header 는 그 아래에 붙는다.
+   Header(z-index 10)보다 낮게 두어 모바일 drawer 와 어두운 배경이 배너를 덮는다 */
 .top-banner {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 9;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  height: var(--top-banner-height);
   /* 양쪽 여백을 같게 두어 글자가 가운데에 오고, 오른쪽 x 버튼과 겹치지 않게 한다 */
-  padding: 8px 48px;
+  padding: 0 48px;
   background: #e8590c;
 }
 

@@ -6,6 +6,16 @@
   --header-height: calc(var(--header-top-height) + var(--gnb-height) + 1px);
 }
 
+/* 띠배너 높이. 배너가 보이는 동안(body.has-top-banner)만 Header 가 그만큼 아래에 붙는다 */
+:root {
+  --top-banner-height: 40px;
+  --top-banner-offset: 0px;
+}
+
+body.has-top-banner {
+  --top-banner-offset: var(--top-banner-height);
+}
+
 /* 좁은 화면에서는 GNB 가 drawer 로 빠지므로 윗줄만 남는다 */
 @media (max-width: 600px) {
   :root {

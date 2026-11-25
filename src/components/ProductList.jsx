@@ -7,8 +7,10 @@ import '../styles/ProductList.css'
 // 탭으로 보여 줄 카테고리 목록
 const CATEGORIES = ['전체', '생활', '주방', '문구']
 
+// likedIds: 찜한 상품 id 목록 / onToggleLike: 하트를 눌렀을 때 부르는 함수
+// (찜 상태는 Header 의 개수 표시와 함께 쓰므로 부모(Home)가 갖고 있다)
 // id="product-list" : Hero banner 의 '상품 보러 가기' 버튼이 이동하는 위치
-function ProductList() {
+function ProductList({ likedIds, onToggleLike }) {
   // 지금 상세 modal 로 보고 있는 상품 (없으면 null = modal 닫힘)
   const [selectedProduct, setSelectedProduct] = useState(null)
   const closeModal = useCallback(() => setSelectedProduct(null), [])
@@ -110,6 +112,8 @@ function ProductList() {
                 key={product.id}
                 product={product}
                 onSelect={setSelectedProduct}
+                liked={likedIds.includes(product.id)}
+                onToggleLike={onToggleLike}
               />
             ))}
           </div>

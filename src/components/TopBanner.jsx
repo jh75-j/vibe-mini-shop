@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import '../styles/TopBanner.css'
 
 // 브라우저(localStorage)에 '닫은 날짜'를 적어 두는 이름
@@ -33,6 +33,13 @@ function TopBanner() {
     }
     setVisible(false)
   }
+
+  // 배너가 보이는 동안 body 에 표시를 달아, Header 가 배너 높이만큼 아래에 붙게 한다
+  useLayoutEffect(() => {
+    if (!visible) return undefined
+    document.body.classList.add('has-top-banner')
+    return () => document.body.classList.remove('has-top-banner')
+  }, [visible])
 
   if (!visible) return null
 

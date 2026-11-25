@@ -8,7 +8,8 @@ const menus = ['상품 목록', '주문하기', '관리자']
 // 유틸리티 메뉴도 아직 화면이 없어서 이동하지 않는 버튼으로 둔다.
 const utilityMenus = ['로그인', '회원가입', '장바구니']
 
-function Header() {
+// likedCount: 찜한 상품 개수 (윗줄 오른쪽에 ♥ 와 함께 보여 준다)
+function Header({ likedCount = 0 }) {
   // 좁은 화면에서 메뉴가 펼쳐져 있는지 여부 (넓은 화면에서는 쓰이지 않는다)
   const [isOpen, setIsOpen] = useState(false)
 
@@ -28,6 +29,9 @@ function Header() {
           미니 쇼핑몰
         </Link>
         <div className="header-right">
+          <span className="header-like" aria-label={`찜한 상품 ${likedCount}개`}>
+            <span aria-hidden="true">♥ {likedCount}</span>
+          </span>
           <ul className="header-utility">
             {utilityMenus.map((menu) => (
               <li key={menu}>

@@ -1,5 +1,6 @@
 // onSelect: 카드를 눌렀을 때 부르는 함수 (상세 modal 을 열기 위해 쓴다)
-function ProductCard({ product, onSelect }) {
+// liked: 찜한 상품인지 / onToggleLike: 하트를 눌렀을 때 부르는 함수
+function ProductCard({ product, onSelect, liked, onToggleLike }) {
   // 키보드(Enter, 스페이스)로도 열 수 있게 한다
   function handleKeyDown(event) {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -16,6 +17,21 @@ function ProductCard({ product, onSelect }) {
       onClick={() => onSelect(product)}
       onKeyDown={handleKeyDown}
     >
+      {/* 찜(하트) 버튼: 눌러도 카드(상세 modal)가 열리지 않게 이벤트를 여기서 멈춘다 */}
+      <button
+        type="button"
+        className={liked ? 'product-card-like is-liked' : 'product-card-like'}
+        aria-label={liked ? '찜 해제' : '찜하기'}
+        aria-pressed={liked}
+        onClick={(event) => {
+          event.stopPropagation()
+          onToggleLike(product.id)
+        }}
+        onKeyDown={(event) => event.stopPropagation()}
+      >
+        {liked ? '♥' : '♡'}
+      </button>
+
       {/* 실제 사진 대신 회색 빈 상자 */}
       <div className="product-card-image" aria-hidden="true">
         {product.stock === 0 && (

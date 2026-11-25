@@ -1,6 +1,7 @@
 .header {
   position: sticky;
-  top: 0;
+  /* 띠배너가 보이면 그 아래에 붙는다 */
+  top: var(--top-banner-offset);
   z-index: 10;
   background: #fff;
   border-bottom: 1px solid #e5e5e5;
@@ -29,6 +30,15 @@
   display: flex;
   align-items: center;
   gap: 4px;
+}
+
+/* 찜한 개수: ♥ 는 주요색. 좁은 화면에서도 윗줄에 그대로 보인다 */
+.header-like {
+  padding: 6px 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #e8590c;
+  white-space: nowrap;
 }
 
 /* 유틸리티 메뉴: 로그인, 회원가입, 장바구니 */

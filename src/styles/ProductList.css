@@ -1,6 +1,6 @@
 .product-list {
   /* 위에 붙어 있는 Header 에 제목이 가려지지 않게 여유를 둔다 */
-  scroll-margin-top: var(--header-height);
+  scroll-margin-top: calc(var(--header-height) + var(--top-banner-offset));
 }
 
 .product-list-inner {
@@ -118,11 +118,36 @@
 }
 
 .product-card {
+  position: relative;
   border: 1px solid #e5e5e5;
   border-radius: 12px;
   overflow: hidden;
   background: #fff;
   cursor: pointer;
+}
+
+.product-card-like {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 20px;
+  line-height: 1;
+  color: #555;
+  cursor: pointer;
+}
+
+.product-card-like:hover {
+  color: #e8590c;
+}
+
+.product-card-like.is-liked {
+  color: #e8590c;
 }
 
 .product-card-image {
