@@ -20,10 +20,19 @@ function ProductList() {
       ? products
       : products.filter((product) => product.category === category)
 
+  // 검색어: 글자를 입력할 때마다 바뀌고, 상품명에 들어 있는 상품만 남긴다 (대소문자 무시)
+  const [keyword, setKeyword] = useState('')
+  const trimmedKeyword = keyword.trim().toLowerCase()
+  const searchedProducts = trimmedKeyword
+    ? filteredProducts.filter((product) =>
+        product.name.toLowerCase().includes(trimmedKeyword),
+      )
+    : filteredProducts
+
   // 선택한 정렬 방법 ('default' 는 products.js 에 적힌 순서 그대로)
   const [sort, setSort] = useState('default')
   // sort() 는 원본을 바꾸므로 복사본([...])을 정렬한다
-  const sortedProducts = [...filteredProducts]
+  const sortedProducts = [...searchedProducts]
   if (sort === 'price-asc') {
     sortedProducts.sort((a, b) => a.price - b.price)
   } else if (sort === 'price-desc') {
@@ -65,8 +74,35 @@ function ProductList() {
           </select>
         </div>
 
+        <div className="product-search">
+          <input
+            type="text"
+            className="product-search-input"
+            aria-label="상품 검색"
+            placeholder="상품명을 검색하세요"
+            value={keyword}
+            onChange={(event) => setKeyword(event.target.value)}
+          />
+          {keyword && (
+            <button
+              type="button"
+              className="product-search-clear"
+              aria-label="검색어 지우기"
+              onClick={() => setKeyword('')}
+            >
+              ×
+            </button>
+          )}
+        </div>
+
+        <p className="product-count">
+          전체 {products.length}개 중 {sortedProducts.length}개
+        </p>
+
         {sortedProducts.length === 0 ? (
-          <p className="product-empty">준비 중인 상품입니다.</p>
+          <p className="product-empty">
+            {trimmedKeyword ? '검색 결과가 없어요' : '준비 중인 상품입니다.'}
+          </p>
         ) : (
           <div className="product-grid">
             {sortedProducts.map((product) => (
