@@ -82,6 +82,21 @@ function Header() {
             {menu}
           </button>
         ))}
+
+        {/* 유틸리티 메뉴: 좁은 화면에서는 윗줄에서 빠지고 drawer 아래쪽에 모인다 */}
+        <ul className="header-drawer-utility">
+          {utilityMenus.map((menu) => (
+            <li key={menu}>
+              <button
+                type="button"
+                className="header-drawer-utility-item"
+                onClick={() => setIsOpen(false)}
+              >
+                {menu}
+              </button>
+            </li>
+          ))}
+        </ul>
       </nav>
     </header>
   )

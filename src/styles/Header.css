@@ -102,7 +102,8 @@
 
 /* overlay 와 drawer 닫기 버튼: 넓은 화면에서는 숨긴다 */
 .header-overlay,
-.header-close {
+.header-close,
+.header-drawer-utility {
   display: none;
 }
 
@@ -179,5 +180,33 @@
     padding: 14px 0;
     text-align: left;
     border-bottom: 1px solid #f0f0f0;
+  }
+
+  /* 유틸리티 메뉴는 윗줄에서 숨기고, drawer 안(주요 메뉴 아래)에 보여 준다 */
+  .header-utility {
+    display: none;
+  }
+
+  .header-drawer-utility {
+    display: block;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .header-drawer-utility-item {
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    color: #666;
+    cursor: pointer;
+  }
+
+  .header-drawer-utility-item:hover {
+    color: #222;
   }
 }
