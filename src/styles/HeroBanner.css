@@ -6,7 +6,12 @@
   min-height: 60vh;
   display: flex;
   align-items: center;
-  background: linear-gradient(135deg, #fff4e6 0%, #ffe3e3 100%);
+  /* 왼쪽 위 보조색에서 오른쪽 아래 배경색으로 부드럽게 */
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary) 0%,
+    var(--color-bg) 100%
+  );
 }
 
 .hero-inner {

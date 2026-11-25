@@ -6,6 +6,13 @@
   --header-height: calc(var(--header-top-height) + var(--gnb-height) + 1px);
 }
 
+/* 색 모음. Hero 그라데이션이 쓰고, 다른 곳의 색은 아직 각 CSS 에 직접 적혀 있다 */
+:root {
+  --color-primary: #e8590c; /* 주요색: 버튼, 강조 */
+  --color-secondary: #fff4e6; /* 보조색: 아주 연한 주황 */
+  --color-bg: #ffffff; /* 배경색 */
+}
+
 /* 모든 section 안쪽 내용의 폭과 좌우 여백. 바꿀 때는 여기만 고친다 */
 :root {
   --content-width: 1200px;
