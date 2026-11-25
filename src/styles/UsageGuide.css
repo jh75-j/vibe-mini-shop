@@ -3,9 +3,9 @@
 }
 
 .usage-guide-inner {
-  max-width: 1080px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: 56px 16px;
+  padding: 80px var(--content-gutter);
 }
 
 .usage-guide-title {
@@ -61,7 +61,7 @@
 /* 좁은 화면(600px 이하): 여백을 줄이고 3단계를 세로로 */
 @media (max-width: 600px) {
   .usage-guide-inner {
-    padding: 48px 16px;
+    padding: 48px var(--content-gutter);
   }
 
   .usage-guide-title {

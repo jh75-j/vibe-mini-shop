@@ -1,7 +1,7 @@
 .faq-inner {
-  max-width: 1080px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: 56px 16px;
+  padding: 80px var(--content-gutter);
 }
 
 .faq-title {
@@ -37,7 +37,7 @@
 /* 좁은 화면(600px 이하) */
 @media (max-width: 600px) {
   .faq-inner {
-    padding: 48px 16px;
+    padding: 48px var(--content-gutter);
   }
 
   .faq-title {

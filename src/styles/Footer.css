@@ -3,15 +3,29 @@
   color: #bbb;
 }
 
+/* PC: 가로 3단 */
 .footer-inner {
-  max-width: 1080px;
+  display: flex;
+  gap: 40px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: 56px 16px;
+  padding: 56px var(--content-gutter);
+}
+
+.footer-col {
+  flex: 1;
 }
 
 .footer-name {
   margin: 0 0 12px;
   font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer-heading {
+  margin: 0 0 12px;
+  font-size: 16px;
   font-weight: 700;
   color: #fff;
 }
@@ -22,13 +36,21 @@
 }
 
 .footer-copy {
-  margin: 16px 0 0;
+  margin: 0;
   font-size: 13px;
   color: #888;
 }
 
+/* 휴대폰(767px 이하): 세로 한 줄씩 */
+@media (max-width: 767px) {
+  .footer-inner {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
 @media (max-width: 600px) {
   .footer-inner {
-    padding: 48px 16px;
+    padding: 48px var(--content-gutter);
   }
 }

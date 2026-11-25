@@ -11,9 +11,9 @@
 
 .hero-inner {
   width: 100%;
-  max-width: 1080px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: 56px 16px;
+  padding: 56px var(--content-gutter);
 }
 
 .hero-title {
@@ -32,10 +32,13 @@
 }
 
 /* CTA 버튼: key visual 영역의 오른쪽 아래.
-   넓은 화면에서는 본문 폭(1080px)의 오른쪽 끝에 맞추고, 좁으면 화면 끝에서 16px 띄운다 */
+   넓은 화면에서는 본문 폭의 오른쪽 끝에 맞추고, 좁으면 화면 끝에서 좌우 여백만큼 띄운다 */
 .hero-btn {
   position: absolute;
-  right: max(16px, calc((100% - 1080px) / 2 + 16px));
+  right: max(
+    var(--content-gutter),
+    calc((100% - var(--content-width)) / 2 + var(--content-gutter))
+  );
   bottom: 40px;
   padding: 12px 22px;
   border: none;
@@ -57,7 +60,7 @@
 @media (max-width: 600px) {
   /* 아래쪽 여백을 넉넉히 두어 글자가 버튼과 겹치지 않게 한다 */
   .hero-inner {
-    padding: 48px 16px 104px;
+    padding: 48px var(--content-gutter) 104px;
   }
 
   .hero-title {

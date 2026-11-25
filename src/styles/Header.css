@@ -9,9 +9,9 @@
 
 /* 윗줄: 로고와 유틸리티 메뉴를 양끝으로 정렬 */
 .header-top {
-  max-width: 1080px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 var(--content-gutter);
   height: var(--header-top-height);
   display: flex;
   align-items: center;

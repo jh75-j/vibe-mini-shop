@@ -6,6 +6,12 @@
   --header-height: calc(var(--header-top-height) + var(--gnb-height) + 1px);
 }
 
+/* 모든 section 안쪽 내용의 폭과 좌우 여백. 바꿀 때는 여기만 고친다 */
+:root {
+  --content-width: 1200px;
+  --content-gutter: 20px;
+}
+
 /* 띠배너 높이. 배너가 보이는 동안(body.has-top-banner)만 Header 가 그만큼 아래에 붙는다 */
 :root {
   --top-banner-height: 40px;
