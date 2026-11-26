@@ -86,8 +86,18 @@
   white-space: nowrap;
 }
 
+.header-menu {
+  text-decoration: none;
+}
+
 .header-menu:hover {
   color: #222;
+}
+
+/* 지금 보고 있는 화면의 메뉴는 주 색 */
+.header-menu.is-active,
+.header-menu.is-active:hover {
+  color: #e8590c;
 }
 
 /* 메뉴 아이콘(햄버거): 넓은 화면에서는 숨긴다 */

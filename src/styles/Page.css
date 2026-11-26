@@ -1,0 +1,31 @@
+/* 준비 중 화면과 '페이지를 찾을 수 없습니다' 화면의 공통 스타일 */
+.page {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 80px var(--content-gutter);
+  min-height: 40vh;
+  text-align: center;
+}
+
+.page-title {
+  margin: 0 0 16px;
+  font-size: 28px;
+  color: #222;
+}
+
+.page-text {
+  margin: 0;
+  font-size: 16px;
+  color: #666;
+}
+
+.page-button {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 24px;
+  border-radius: 4px;
+  background: #e8590c;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}

@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import '../styles/Header.css'
 
-// 메뉴 화면은 아직 없어서, 눌러도 이동하지 않는 버튼으로 둔다.
-const menus = ['상품 목록', '주문하기', '관리자']
+// 메뉴: 이동할 주소(to)와, 그 메뉴를 '현재 화면'으로 볼 주소들(paths)
+const menus = [
+  { label: '상품 목록', to: '/', paths: ['/'] },
+  { label: '주문하기', to: '/order', paths: ['/order'] },
+  { label: '관리자', to: '/admin-login', paths: ['/admin-login', '/admin'] },
+]
 
 // 유틸리티 메뉴도 아직 화면이 없어서 이동하지 않는 버튼으로 둔다.
 const utilityMenus = ['로그인', '회원가입', '장바구니']
@@ -12,6 +16,8 @@ const utilityMenus = ['로그인', '회원가입', '장바구니']
 function Header({ likedCount = 0 }) {
   // 좁은 화면에서 메뉴가 펼쳐져 있는지 여부 (넓은 화면에서는 쓰이지 않는다)
   const [isOpen, setIsOpen] = useState(false)
+  // 지금 보고 있는 화면의 주소 (메뉴를 주 색으로 표시하는 데 쓴다)
+  const { pathname } = useLocation()
 
   // drawer 가 열려 있는 동안 body 에 표시를 붙여, 뒤쪽 페이지가 스크롤되지 않게 한다.
   // (실제로 스크롤을 막는 규칙은 Header.css 의 좁은 화면 부분에 있다)
@@ -77,14 +83,18 @@ function Header({ likedCount = 0 }) {
           ×
         </button>
         {menus.map((menu) => (
-          <button
-            key={menu}
-            type="button"
-            className="header-menu"
+          <Link
+            key={menu.label}
+            to={menu.to}
+            className={
+              menu.paths.includes(pathname)
+                ? 'header-menu is-active'
+                : 'header-menu'
+            }
             onClick={() => setIsOpen(false)}
           >
-            {menu}
-          </button>
+            {menu.label}
+          </Link>
         ))}
 
         {/* 유틸리티 메뉴: 좁은 화면에서는 윗줄에서 빠지고 drawer 아래쪽에 모인다 */}
