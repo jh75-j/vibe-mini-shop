@@ -8,7 +8,7 @@ function Footer() {
         {/* ① 상호와 저작권 */}
         <div className="footer-col">
           <p className="footer-name">미니 쇼핑몰</p>
-          <p className="footer-copy">© 2026 미니 쇼핑몰. All rights reserved.</p>
+          <p className="footer-copy">© 2026 미니 쇼핑몰</p>
         </div>
 
         {/* ② 고객센터 */}

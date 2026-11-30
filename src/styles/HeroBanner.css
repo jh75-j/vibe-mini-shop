@@ -44,7 +44,8 @@
     var(--content-gutter),
     calc((100% - var(--content-width)) / 2 + var(--content-gutter))
   );
-  bottom: 40px;
+  /* 아래에 '바로 찾기' 줄이 들어갈 자리를 비워 둔다 */
+  bottom: 88px;
   padding: 12px 22px;
   border: none;
   border-radius: 8px;
@@ -62,10 +63,48 @@
   background: #c2410c;
 }
 
+/* 바로 찾기: CTA 버튼 바로 아래, 같은 오른쪽 끝에 맞춘다 */
+.hero-quick {
+  position: absolute;
+  right: max(
+    var(--content-gutter),
+    calc((100% - var(--content-width)) / 2 + var(--content-gutter))
+  );
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-quick-label {
+  margin-right: 4px;
+  font-size: 13px;
+  color: #555;
+}
+
+/* 누르기 쉽게 높이 40px, 글자는 본문 크기 */
+.hero-quick-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #e8590c;
+  border-radius: 8px;
+  background: #fff;
+  color: #e8590c;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.hero-quick-btn:hover {
+  background: #fff4e6;
+}
+
 @media (max-width: 600px) {
   /* 아래쪽 여백을 넉넉히 두어 글자가 버튼과 겹치지 않게 한다 */
   .hero-inner {
-    padding: 48px var(--content-gutter) 104px;
+    padding: 48px var(--content-gutter) 152px;
   }
 
   .hero-title {
@@ -78,6 +117,10 @@
   }
 
   .hero-btn {
+    bottom: 72px;
+  }
+
+  .hero-quick {
     bottom: 24px;
   }
 }

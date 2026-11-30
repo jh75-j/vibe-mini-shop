@@ -10,7 +10,7 @@ const menus = [
 ]
 
 // 유틸리티 메뉴도 아직 화면이 없어서 이동하지 않는 버튼으로 둔다.
-const utilityMenus = ['로그인', '회원가입', '장바구니']
+const utilityMenus = ['장바구니']
 
 // likedCount: 찜한 상품 개수 (윗줄 오른쪽에 ♥ 와 함께 보여 준다)
 function Header({ likedCount = 0 }) {

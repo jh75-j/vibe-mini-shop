@@ -45,7 +45,7 @@ function TopBanner() {
 
   return (
     <div className="top-banner">
-      <p className="top-banner-text">첫 주문 10% 할인</p>
+      <p className="top-banner-text">첫 주문 10% 할인해요</p>
       <button
         type="button"
         className="top-banner-close"

@@ -8,7 +8,7 @@ const products = [
     price: 28000,
     category: '주방',
     stock: 12,
-    description: '단단한 아카시아 원목을 깎아 만든 도마예요. 사용할수록 결이 살아납니다.',
+    description: '단단한 아카시아 원목을 깎아 만든 도마예요. 사용할수록 결이 살아나요.',
   },
   {
     id: 2,
@@ -16,7 +16,7 @@ const products = [
     price: 15000,
     category: '생활',
     stock: 30,
-    description: '콩에서 얻은 소이 왁스로 만든 캔들이에요. 은은한 향이 오래 남습니다.',
+    description: '콩에서 얻은 소이 왁스로 만든 캔들이에요. 은은한 향이 오래 남아요.',
   },
   {
     id: 3,
@@ -24,7 +24,7 @@ const products = [
     price: 18000,
     category: '주방',
     stock: 8,
-    description: '하나하나 손으로 빚어 구운 도자기 머그컵이에요. 용량은 300ml입니다.',
+    description: '하나하나 손으로 빚어 구운 도자기 머그컵이에요. 용량은 300ml예요.',
   },
   {
     id: 4,
@@ -32,7 +32,7 @@ const products = [
     price: 22000,
     category: '생활',
     stock: 0,
-    description: '가볍고 튼튼한 린넨 천 가방이에요. 매일 들기 좋은 넉넉한 크기입니다.',
+    description: '가볍고 튼튼한 린넨 천 가방이에요. 매일 들기 좋게 크기가 넉넉해요.',
   },
   {
     id: 5,
@@ -40,7 +40,7 @@ const products = [
     price: 9500,
     category: '주방',
     stock: 25,
-    description: '제철 딸기를 설탕 적게 넣고 졸인 수제 잼이에요. 200g입니다.',
+    description: '제철 딸기를 설탕 적게 넣고 졸인 수제 잼이에요. 200g이에요.',
   },
   {
     id: 6,
@@ -48,7 +48,7 @@ const products = [
     price: 12000,
     category: '생활',
     stock: 15,
-    description: '부드러운 면사로 한 땀 한 땀 뜬 코스터예요. 4개 세트입니다.',
+    description: '부드러운 면사로 한 땀 한 땀 뜬 코스터예요. 4개 세트예요.',
   },
   {
     id: 7,
@@ -56,7 +56,7 @@ const products = [
     price: 16500,
     category: '주방',
     stock: 20,
-    description: '캐모마일, 민트, 레몬밤을 담은 티백 세트예요. 15개입입니다.',
+    description: '캐모마일, 민트, 레몬밤을 담은 티백 세트예요. 15개입이에요.',
   },
   {
     id: 8,
@@ -64,7 +64,7 @@ const products = [
     price: 13000,
     category: '문구',
     stock: 18,
-    description: '펜과 작은 소지품을 담기 좋은 면 파우치예요. 지퍼 안감이 있습니다.',
+    description: '펜과 작은 소지품을 담기 좋은 면 파우치예요. 지퍼 안감이 있어요.',
   },
   {
     id: 9,
@@ -72,7 +72,7 @@ const products = [
     price: 6500,
     category: '문구',
     stock: 40,
-    description: '직접 그린 일러스트를 인쇄한 엽서예요. 8장 세트입니다.',
+    description: '직접 그린 일러스트를 인쇄한 엽서예요. 8장 세트예요.',
   },
 ]
 

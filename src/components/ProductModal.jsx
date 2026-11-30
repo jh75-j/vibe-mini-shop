@@ -92,7 +92,7 @@ function ProductModal({ product, onClose }) {
             </button>
           </div>
           {soldOut ? (
-            <p className="modal-qty-soldout">품절된 상품입니다.</p>
+            <p className="modal-qty-soldout">품절된 상품이에요.</p>
           ) : (
             <p className="modal-total">
               합계 {(product.price * quantity).toLocaleString('ko-KR')}원

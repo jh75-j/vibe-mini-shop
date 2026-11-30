@@ -1,9 +1,9 @@
 import '../styles/UsageGuide.css'
 
 const steps = [
-  { id: 1, title: '상품 고르기', text: '마음에 드는 상품을 둘러보고 골라 보세요.' },
-  { id: 2, title: '주문하기', text: '수량과 배송 정보를 입력하고 주문해 주세요.' },
-  { id: 3, title: '배송받기', text: '재고를 확인해 정성껏 포장해 보내 드려요.' },
+  { id: 1, title: '상품 고르기', text: '탭, 낮은 가격순, 검색으로 필요한 것만 빨리 골라요.' },
+  { id: 2, title: '주문하기', text: '가입 없이 이름, 연락처, 배송지만 입력하고 바로 주문해요.' },
+  { id: 3, title: '배송받기', text: '주문 확인 후 2~3일 안에 보내요.' },
 ]
 
 function UsageGuide() {

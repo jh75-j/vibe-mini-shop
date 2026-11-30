@@ -4,25 +4,52 @@ import '../styles/HeroBanner.css'
 // 다음에 만들 상품 목록 영역에 id="product-list" 를 붙이면 그곳으로 이동한다.
 const PRODUCT_LIST_ID = 'product-list'
 
-function HeroBanner() {
+// '바로 찾기' 버튼으로 보여 줄 카테고리 (상품 목록의 tab 이름과 같다)
+const QUICK_CATEGORIES = ['생활', '주방', '문구']
+
+// onQuickFind: '바로 찾기' 버튼을 눌렀을 때, 누른 카테고리 이름을 알려 주는 함수
+function HeroBanner({ onQuickFind }) {
   // HashRouter 를 쓰므로 href="#..." 대신 스크립트로 부드럽게 이동한다.
-  const handleClick = () => {
+  const scrollToList = () => {
     const target = document.getElementById(PRODUCT_LIST_ID)
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' })
     }
   }
 
+  const handleClick = () => scrollToList()
+
+  // 카테고리를 먼저 고르고(tab 선택), 상품 목록으로 이동한다
+  const handleQuickFind = (name) => {
+    onQuickFind(name)
+    scrollToList()
+  }
+
   return (
     <section className="hero">
       <div className="hero-inner">
-        <h1 className="hero-title">이번 주 새로 들어온 상품</h1>
+        <h1 className="hero-title">가입 없이 바로 주문해요</h1>
         <p className="hero-desc">
-          작은 가게들이 정성껏 준비한 새 상품을 가장 먼저 만나 보세요.
+          필요한 것만 골라 한 손으로 바로 주문해요.
         </p>
         <button type="button" className="hero-btn" onClick={handleClick}>
-          상품 보러 가기
+          오늘 필요한 것 찾기
         </button>
+
+        {/* 바로 찾기: 처음에는 아무것도 선택되지 않은 버튼만 보인다 */}
+        <div className="hero-quick" role="group" aria-label="바로 찾기">
+          <span className="hero-quick-label">바로 찾기</span>
+          {QUICK_CATEGORIES.map((name) => (
+            <button
+              key={name}
+              type="button"
+              className="hero-quick-btn"
+              onClick={() => handleQuickFind(name)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   )

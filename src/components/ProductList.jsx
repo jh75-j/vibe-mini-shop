@@ -10,13 +10,13 @@ const CATEGORIES = ['전체', '생활', '주방', '문구']
 // likedIds: 찜한 상품 id 목록 / onToggleLike: 하트를 눌렀을 때 부르는 함수
 // (찜 상태는 Header 의 개수 표시와 함께 쓰므로 부모(Home)가 갖고 있다)
 // id="product-list" : Hero banner 의 '상품 보러 가기' 버튼이 이동하는 위치
-function ProductList({ likedIds, onToggleLike }) {
+// category / onCategoryChange: 선택한 카테고리 tab (Hero 의 '바로 찾기' 버튼과 함께 쓰므로 부모(Home)가 갖고 있다)
+function ProductList({ likedIds, onToggleLike, category, onCategoryChange }) {
   // 지금 상세 modal 로 보고 있는 상품 (없으면 null = modal 닫힘)
   const [selectedProduct, setSelectedProduct] = useState(null)
   const closeModal = useCallback(() => setSelectedProduct(null), [])
 
   // 선택한 카테고리 ('전체' 이면 모든 상품을 보여 준다)
-  const [category, setCategory] = useState('전체')
   const filteredProducts =
     category === '전체'
       ? products
@@ -57,7 +57,7 @@ function ProductList({ likedIds, onToggleLike }) {
                 className={
                   category === name ? 'product-tab product-tab-active' : 'product-tab'
                 }
-                onClick={() => setCategory(name)}
+                onClick={() => onCategoryChange(name)}
               >
                 {name}
               </button>
@@ -81,7 +81,7 @@ function ProductList({ likedIds, onToggleLike }) {
             type="text"
             className="product-search-input"
             aria-label="상품 검색"
-            placeholder="상품명을 검색하세요"
+            placeholder="상품 이름을 입력해요"
             value={keyword}
             onChange={(event) => setKeyword(event.target.value)}
           />
@@ -98,12 +98,12 @@ function ProductList({ likedIds, onToggleLike }) {
         </div>
 
         <p className="product-count">
-          전체 {products.length}개 중 {sortedProducts.length}개
+          전체 {products.length}개 중 {sortedProducts.length}개 보여요
         </p>
 
         {sortedProducts.length === 0 ? (
           <p className="product-empty">
-            {trimmedKeyword ? '검색 결과가 없어요' : '준비 중인 상품입니다.'}
+            {trimmedKeyword ? '찾는 상품이 없어요' : '준비 중인 상품이에요.'}
           </p>
         ) : (
           <div className="product-grid">
