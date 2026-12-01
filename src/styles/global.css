@@ -1,22 +1,74 @@
+/* 디자인 변수 모음 (DESIGN.md: 지하철 안내판).
+   색·글꼴·글자 크기·간격·모서리·그림자는 여기서만 정하고, 다른 CSS 는 가져다 쓴다 */
+
+/* 색 */
 :root {
-  /* Header 높이. 높이를 바꿀 때는 여기만 고친다 */
+  --color-main: #0f3d8a; /* 안내판 청색: header, 링크, 선택된 tab, 가격 */
+  --color-sub: #c9d1db; /* 선로 회색: 테두리, 구분선, 비활성 */
+  --color-bg: #f2f5f8; /* 승강장 흰색: 페이지·card 바탕 */
+  --color-text: #0f2a5c; /* 남청: 글자, 노랑 버튼 위 글자 */
+  --color-accent: #ffc400; /* 안전선 노랑: 바로 주문 버튼, 품절·할인 표시 */
+  --color-white: #ffffff; /* 청색 바탕 위 글자, 입력 칸·보조 버튼 바탕 */
+  --color-error: #d32f2f; /* 오류 안내 문구만 */
+  --color-overlay: rgba(15, 42, 92, 0.6); /* modal·drawer 뒤 어두운 막 */
+}
+
+/* 글꼴 */
+:root {
+  --font-title: 'Black Han Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-body: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
+/* 글자 크기 (넓은 화면). 모바일 값은 아래 767px 이하에서 바꾼다 */
+:root {
+  --font-size-hero: 40px; /* 큰 제목 */
+  --font-size-title: 28px; /* 제목 */
+  --font-size-body: 18px; /* 본문 */
+  --font-size-small: 14px; /* 작은 글씨 (이 아래로는 만들지 않는다) */
+}
+
+/* 간격 */
+:root {
+  --space-1: 4px; /* 아이콘과 글자 사이 */
+  --space-2: 8px; /* 글자 묶음 안쪽, 버튼 사이 */
+  --space-3: 16px; /* card 안쪽, 모바일 좌우 여백 */
+  --space-4: 24px; /* card 사이, 입력 칸 사이 */
+  --space-5: 40px; /* section 안쪽 위아래 */
+  --space-6: 80px; /* section 사이 (넓은 화면) */
+}
+
+/* 모서리 */
+:root {
+  --radius-sm: 8px; /* 버튼, 입력 칸, tab */
+  --radius-lg: 16px; /* card, modal, 이미지 */
+  --radius-round: 999px; /* 개수 배지, 작은 태그 */
+}
+
+/* 그림자 */
+:root {
+  --shadow-none: none;
+  --shadow-header: 0 2px 8px rgba(15, 42, 92, 0.15); /* 스크롤 내려왔을 때 header 아래 */
+  --shadow-card-hover: 0 8px 20px rgba(15, 42, 92, 0.18); /* card 떠오름 */
+  --shadow-modal: 0 16px 40px rgba(15, 42, 92, 0.25); /* modal, drawer */
+}
+
+/* 누르는 곳 최소 크기 */
+:root {
+  --tap-size: 48px;
+}
+
+/* Header 높이. 높이를 바꿀 때는 여기만 고친다 */
+:root {
   --header-top-height: 60px; /* 윗줄: 로고 + 유틸리티 메뉴 */
   --gnb-height: 56px; /* 아랫줄: GNB */
   /* 전체 높이 = 윗줄 + GNB + 아래 선 1px */
   --header-height: calc(var(--header-top-height) + var(--gnb-height) + 1px);
 }
 
-/* 색 모음. Hero 그라데이션이 쓰고, 다른 곳의 색은 아직 각 CSS 에 직접 적혀 있다 */
-:root {
-  --color-primary: #e8590c; /* 주요색: 버튼, 강조 */
-  --color-secondary: #fff4e6; /* 보조색: 아주 연한 주황 */
-  --color-bg: #ffffff; /* 배경색 */
-}
-
 /* 모든 section 안쪽 내용의 폭과 좌우 여백. 바꿀 때는 여기만 고친다 */
 :root {
-  --content-width: 1200px;
-  --content-gutter: 20px;
+  --content-width: 1080px;
+  --content-gutter: var(--space-4);
 }
 
 /* 띠배너 높이. 배너가 보이는 동안(body.has-top-banner)만 Header 가 그만큼 아래에 붙는다 */
@@ -27,6 +79,17 @@
 
 body.has-top-banner {
   --top-banner-offset: var(--top-banner-height);
+}
+
+/* 모바일(767px 이하): 글자는 한 단계 작게, section 간격과 좌우 여백은 줄인다 */
+@media (max-width: 767px) {
+  :root {
+    --font-size-hero: 32px;
+    --font-size-title: 22px;
+    --font-size-body: 16px;
+    --space-6: 40px;
+    --content-gutter: var(--space-3);
+  }
 }
 
 /* 좁은 화면에서는 GNB 가 drawer 로 빠지므로 윗줄만 남는다 */
@@ -42,7 +105,27 @@ body.has-top-banner {
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', sans-serif;
-  color: #222;
-  background: #fff;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* 제목은 제목용 글꼴. Black Han Sans 는 글꼴 자체가 굵어서 굵기는 400 으로 둔다 */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* 버튼·입력 칸·선택 상자도 본문 글꼴을 따른다 */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }

@@ -6,37 +6,38 @@
 .product-list-inner {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 80px var(--content-gutter);
+  padding: var(--space-6) var(--content-gutter);
 }
 
 .product-list-title {
-  margin: 0 0 24px;
-  font-size: 24px;
-  color: #222;
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-title);
+  color: var(--color-text);
 }
 
 .product-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
 }
 
 .product-sort {
   flex-shrink: 0;
-  padding: 8px 12px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  background: #fff;
-  font-size: 15px;
-  color: #222;
+  min-height: var(--tap-size);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-sub);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
 }
 
 .product-search {
   position: relative;
   width: 320px;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-3);
 }
 
 /* 휴대폰(767px 이하)에서는 검색창이 가로 전체를 쓴다 */
@@ -47,163 +48,166 @@
 }
 
 .product-count {
-  margin: 0 0 12px;
-  font-size: 14px;
-  color: #666;
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-small);
+  color: var(--color-text);
 }
 
 .product-search-input {
   width: 100%;
+  height: 56px;
   /* 오른쪽 x 버튼과 글자가 겹치지 않게 오른쪽 여백을 더 둔다 */
-  padding: 10px 44px 10px 14px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  background: #fff;
+  padding: 0 var(--space-5) 0 var(--space-3);
+  border: 2px solid var(--color-sub);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
   font: inherit;
-  font-size: 15px;
-  color: #222;
+  font-size: var(--font-size-body);
+  color: var(--color-text);
 }
 
 .product-search-input:focus {
   outline: none;
-  border-color: #e8590c;
+  border-color: var(--color-main);
 }
 
 .product-search-clear {
   position: absolute;
   top: 50%;
-  right: 6px;
+  right: var(--space-1);
   transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
+  width: var(--tap-size);
+  height: var(--tap-size);
   border: none;
   background: none;
-  font-size: 22px;
+  font-size: var(--font-size-title);
   line-height: 1;
-  color: #888;
+  color: var(--color-text);
   cursor: pointer;
 }
 
 .product-search-clear:hover {
-  color: #222;
+  color: var(--color-main);
 }
 
 .product-tabs {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
 .product-tab {
-  padding: 8px 16px;
-  border: 1px solid #ccc;
-  border-radius: 999px;
-  background: #fff;
-  font-size: 15px;
-  color: #444;
+  min-height: var(--tap-size);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-sub);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
   white-space: nowrap;
   cursor: pointer;
 }
 
 .product-tab:hover {
-  border-color: #e8590c;
-  color: #e8590c;
+  border-color: var(--color-main);
+  color: var(--color-main);
 }
 
 .product-tab-active,
 .product-tab-active:hover {
-  border-color: #e8590c;
-  background: #e8590c;
-  color: #fff;
+  border-color: var(--color-main);
+  background: var(--color-main);
+  color: var(--color-white);
 }
 
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: var(--space-4);
 }
 
 .product-card {
   position: relative;
-  padding: 16px;
-  border: 1px solid #e5e5e5;
-  border-radius: 16px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-sub);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  background: #fff;
-  /* 아주 옅은 그림자 */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-none);
   cursor: pointer;
 }
 
-/* 하트: card 안쪽 여백(16px)만큼 들어온, 이미지의 오른쪽 위 모서리에 둔다 */
+/* 하트: card 안쪽 여백만큼 들어온, 이미지의 오른쪽 위 모서리에 둔다 */
 .product-card-like {
   position: absolute;
-  top: 24px;
-  right: 24px;
+  top: var(--space-4);
+  right: var(--space-4);
   z-index: 1;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  font-size: 20px;
+  background: var(--color-white);
+  font-size: var(--font-size-body);
   line-height: 1;
-  color: #555;
+  color: var(--color-text);
   cursor: pointer;
 }
 
 .product-card-like:hover {
-  color: #e8590c;
+  color: var(--color-main);
 }
 
 .product-card-like.is-liked {
-  color: #e8590c;
+  color: var(--color-main);
 }
 
 .product-card-image {
   position: relative;
   aspect-ratio: 1 / 1;
-  border-radius: 12px;
-  background: #e0e0e0;
+  border-radius: var(--radius-lg);
+  background: var(--color-sub);
 }
 
 .product-card-soldout {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: #c92a2a;
-  font-size: 13px;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-round);
+  background: var(--color-accent);
+  font-size: var(--font-size-small);
   font-weight: 700;
-  color: #fff;
+  color: var(--color-text);
 }
 
 .product-empty {
-  padding: 48px 0;
+  padding: var(--space-5) 0;
   text-align: center;
-  font-size: 16px;
-  color: #777;
+  font-size: var(--font-size-body);
+  color: var(--color-text);
 }
 
 .product-card-body {
-  /* 좌우·아래 여백은 card 의 padding(16px)이 이미 있으므로 이미지와의 간격만 둔다 */
-  padding: 16px 0 0;
+  /* 좌우·아래 여백은 card 의 padding 이 이미 있으므로 이미지와의 간격만 둔다 */
+  padding: var(--space-3) 0 0;
 }
 
 .product-card-name {
-  margin: 0 0 8px;
-  font-size: 18px;
-  color: #222;
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  color: var(--color-text);
 }
 
 .product-card-price {
   margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  color: #e8590c;
+  font-family: var(--font-title);
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  color: var(--color-main);
 }
 
 /* 태블릿(768~1023px): 2열 */
@@ -225,18 +229,10 @@
   .product-toolbar {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: var(--space-3);
   }
 
   .product-sort {
     align-self: flex-end;
-  }
-
-  .product-list-inner {
-    padding: 48px var(--content-gutter);
-  }
-
-  .product-list-title {
-    font-size: 20px;
   }
 }

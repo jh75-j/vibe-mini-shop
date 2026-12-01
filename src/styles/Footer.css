@@ -1,15 +1,15 @@
 .footer {
-  background: #222;
-  color: #bbb;
+  background: var(--color-text);
+  color: var(--color-sub);
 }
 
 /* PC: 가로 3단 */
 .footer-inner {
   display: flex;
-  gap: 40px;
+  gap: var(--space-5);
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 56px var(--content-gutter);
+  padding: var(--space-5) var(--content-gutter);
 }
 
 .footer-col {
@@ -17,40 +17,36 @@
 }
 
 .footer-name {
-  margin: 0 0 12px;
-  font-size: 18px;
-  font-weight: 700;
-  color: #fff;
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-title);
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  color: var(--color-white);
 }
 
 .footer-heading {
-  margin: 0 0 12px;
-  font-size: 16px;
-  font-weight: 700;
-  color: #fff;
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-title);
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  color: var(--color-white);
 }
 
 .footer-info {
-  margin: 0 0 4px;
-  font-size: 14px;
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-small);
 }
 
 .footer-copy {
   margin: 0;
-  font-size: 13px;
-  color: #888;
+  font-size: var(--font-size-small);
+  color: var(--color-sub);
 }
 
 /* 휴대폰(767px 이하): 세로 한 줄씩 */
 @media (max-width: 767px) {
   .footer-inner {
     flex-direction: column;
-    gap: 24px;
-  }
-}
-
-@media (max-width: 600px) {
-  .footer-inner {
-    padding: 48px var(--content-gutter);
+    gap: var(--space-4);
   }
 }

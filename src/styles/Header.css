@@ -3,8 +3,8 @@
   /* 띠배너가 보이면 그 아래에 붙는다 */
   top: var(--top-banner-offset);
   z-index: 10;
-  background: #fff;
-  border-bottom: 1px solid #e5e5e5;
+  background: var(--color-main);
+  border-bottom: 1px solid var(--color-sub);
 }
 
 /* 윗줄: 로고와 유틸리티 메뉴를 양끝으로 정렬 */
@@ -19,9 +19,10 @@
 }
 
 .header-logo {
-  font-size: 20px;
-  font-weight: 700;
-  color: #222;
+  font-family: var(--font-title);
+  font-size: var(--font-size-title);
+  font-weight: 400;
+  color: var(--color-white);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -29,15 +30,15 @@
 .header-right {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
-/* 찜한 개수: ♥ 는 주요색. 좁은 화면에서도 윗줄에 그대로 보인다 */
+/* 찜한 개수: ♥ 는 강조색. 좁은 화면에서도 윗줄에 그대로 보인다 */
 .header-like {
-  padding: 6px 8px;
-  font-size: 14px;
+  padding: var(--space-2);
+  font-size: var(--font-size-small);
   font-weight: 700;
-  color: #e8590c;
+  color: var(--color-accent);
   white-space: nowrap;
 }
 
@@ -50,38 +51,40 @@
 }
 
 .header-utility-item {
-  padding: 6px 8px;
+  min-height: var(--tap-size);
+  padding: var(--space-2);
   border: none;
   background: none;
   font: inherit;
-  font-size: 13px;
-  color: #666;
+  font-size: var(--font-size-small);
+  color: var(--color-white);
   cursor: pointer;
   white-space: nowrap;
 }
 
 .header-utility-item:hover {
-  color: #222;
+  color: var(--color-accent);
 }
 
-/* 아랫줄: GNB 를 가운데 정렬, 메뉴 간격 16px */
+/* 아랫줄: GNB 를 가운데 정렬 */
 .header-nav {
   height: var(--gnb-height);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  border-top: 1px solid #f0f0f0;
+  gap: var(--space-3);
+  border-top: 1px solid var(--color-sub);
 }
 
 .header-menu {
-  padding: 8px 0;
+  min-height: var(--tap-size);
+  padding: var(--space-2) 0;
   border: none;
   background: none;
   font: inherit;
-  font-size: 20px;
+  font-size: var(--font-size-body);
   font-weight: 700;
-  color: #555;
+  color: var(--color-white);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -91,13 +94,13 @@
 }
 
 .header-menu:hover {
-  color: #222;
+  color: var(--color-accent);
 }
 
-/* 지금 보고 있는 화면의 메뉴는 주 색 */
+/* 지금 보고 있는 화면의 메뉴는 강조색 */
 .header-menu.is-active,
 .header-menu.is-active:hover {
-  color: #e8590c;
+  color: var(--color-accent);
 }
 
 /* 메뉴 아이콘(햄버거): 넓은 화면에서는 숨긴다 */
@@ -106,9 +109,9 @@
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 40px;
-  height: 40px;
-  padding: 0 8px;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  padding: 0 var(--space-2);
   border: none;
   background: none;
   cursor: pointer;
@@ -117,7 +120,7 @@
 .header-toggle-bar {
   display: block;
   height: 2px;
-  background: #222;
+  background: var(--color-white);
 }
 
 /* overlay 와 drawer 닫기 버튼: 넓은 화면에서는 숨긴다 */
@@ -145,7 +148,7 @@
     position: fixed;
     inset: 0;
     z-index: 1;
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--color-overlay);
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s, visibility 0.3s;
@@ -168,10 +171,10 @@
     align-items: stretch;
     justify-content: flex-start;
     gap: 0;
-    padding: 8px 24px;
+    padding: var(--space-2) var(--space-4);
     border-top: none;
-    background: #fff;
-    box-shadow: -4px 0 16px rgba(0, 0, 0, 0.15);
+    background: var(--color-main);
+    box-shadow: var(--shadow-modal);
     transform: translateX(100%);
     visibility: hidden;
     transition: transform 0.3s, visibility 0.3s;
@@ -185,21 +188,21 @@
   .header-close {
     display: block;
     align-self: flex-end;
-    width: 40px;
-    height: 40px;
-    margin-bottom: 8px;
+    width: var(--tap-size);
+    height: var(--tap-size);
+    margin-bottom: var(--space-2);
     border: none;
     background: none;
-    font-size: 28px;
+    font-size: var(--font-size-title);
     line-height: 1;
-    color: #222;
+    color: var(--color-white);
     cursor: pointer;
   }
 
   .header-menu {
-    padding: 14px 0;
+    padding: var(--space-3) 0;
     text-align: left;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--color-sub);
   }
 
   /* 유틸리티 메뉴는 윗줄에서 숨기고, drawer 안(주요 메뉴 아래)에 보여 준다 */
@@ -209,24 +212,25 @@
 
   .header-drawer-utility {
     display: block;
-    margin: 16px 0 0;
+    margin: var(--space-3) 0 0;
     padding: 0;
     list-style: none;
   }
 
   .header-drawer-utility-item {
     width: 100%;
-    padding: 10px 0;
+    min-height: var(--tap-size);
+    padding: var(--space-2) 0;
     border: none;
     background: none;
     font: inherit;
-    font-size: 15px;
+    font-size: var(--font-size-body);
     text-align: left;
-    color: #666;
+    color: var(--color-white);
     cursor: pointer;
   }
 
   .header-drawer-utility-item:hover {
-    color: #222;
+    color: var(--color-accent);
   }
 }

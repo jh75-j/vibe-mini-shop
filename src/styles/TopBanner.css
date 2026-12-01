@@ -9,16 +9,16 @@
   justify-content: center;
   height: var(--top-banner-height);
   /* 양쪽 여백을 같게 두어 글자가 가운데에 오고, 오른쪽 x 버튼과 겹치지 않게 한다 */
-  padding: 0 48px;
-  background: #e8590c;
+  padding: 0 var(--space-5);
+  background: var(--color-accent);
 }
 
 .top-banner-text {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--font-size-small);
   font-weight: 700;
   text-align: center;
-  color: #fff;
+  color: var(--color-text);
   /* 글자가 두 줄로 넘어가지 않게 한다 */
   white-space: nowrap;
   overflow: hidden;
@@ -28,24 +28,18 @@
 .top-banner-close {
   position: absolute;
   top: 50%;
-  right: 8px;
+  right: var(--space-1);
   transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
+  width: var(--tap-size);
+  height: var(--top-banner-height);
   border: none;
   background: none;
-  font-size: 24px;
+  font-size: var(--font-size-title);
   line-height: 1;
-  color: #fff;
+  color: var(--color-text);
   cursor: pointer;
 }
 
 .top-banner-close:hover {
   opacity: 0.8;
-}
-
-@media (max-width: 600px) {
-  .top-banner-text {
-    font-size: 13px;
-  }
 }

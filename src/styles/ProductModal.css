@@ -5,8 +5,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-  background: rgba(0, 0, 0, 0.6);
+  padding: var(--space-3);
+  background: var(--color-overlay);
 }
 
 .modal {
@@ -15,130 +15,138 @@
   max-width: 440px;
   max-height: 100%;
   overflow-y: auto;
-  border-radius: 12px;
-  background: #fff;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-modal);
 }
 
 .modal-x {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 36px;
-  height: 36px;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: var(--tap-size);
+  height: var(--tap-size);
   border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  font-size: 18px;
-  color: #222;
+  background: var(--color-white);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
   cursor: pointer;
 }
 
 .modal-image {
   aspect-ratio: 4 / 3;
-  background: #e0e0e0;
+  background: var(--color-sub);
 }
 
 .modal-body {
-  padding: 20px;
+  padding: var(--space-3);
 }
 
 .modal-category {
-  margin: 0 0 4px;
-  font-size: 13px;
-  color: #777;
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-small);
+  color: var(--color-text);
 }
 
 .modal-name {
-  margin: 0 0 8px;
-  font-size: 22px;
-  color: #222;
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-title);
+  color: var(--color-text);
 }
 
 .modal-price {
-  margin: 0 0 8px;
-  font-size: 18px;
-  font-weight: 700;
-  color: #e8590c;
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-title);
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  color: var(--color-main);
 }
 
 .modal-stock {
-  margin: 0 0 16px;
-  font-size: 14px;
-  color: #555;
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-small);
+  color: var(--color-text);
 }
 
 .modal-soldout {
   display: inline-block;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: #c92a2a;
-  font-size: 13px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-round);
+  background: var(--color-accent);
+  font-size: var(--font-size-small);
   font-weight: 700;
-  color: #fff;
+  color: var(--color-text);
 }
 
 .modal-description {
-  margin: 0 0 20px;
-  font-size: 15px;
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-body);
   line-height: 1.6;
-  color: #333;
+  color: var(--color-text);
 }
 
 .modal-qty {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  margin-bottom: 12px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 .modal-qty-button {
-  width: 40px;
-  height: 40px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  background: #fff;
-  font-size: 20px;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  border: 2px solid var(--color-main);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  font-size: var(--font-size-body);
   line-height: 1;
-  color: #222;
+  color: var(--color-main);
   cursor: pointer;
 }
 
 .modal-qty-button:disabled {
-  opacity: 0.4;
+  border-color: var(--color-sub);
+  background: var(--color-sub);
+  color: var(--color-text);
   cursor: not-allowed;
 }
 
 .modal-qty-number {
-  min-width: 32px;
+  min-width: var(--space-5);
   text-align: center;
-  font-size: 18px;
+  font-size: var(--font-size-body);
   font-weight: 700;
-  color: #222;
+  color: var(--color-text);
 }
 
 .modal-total {
-  margin: 0 0 20px;
+  margin: 0 0 var(--space-3);
   text-align: center;
-  font-size: 16px;
-  font-weight: 700;
-  color: #e8590c;
+  font-family: var(--font-title);
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  color: var(--color-main);
 }
 
 .modal-qty-soldout {
-  margin: 0 0 20px;
+  margin: 0 0 var(--space-3);
   text-align: center;
-  font-size: 14px;
-  color: #c92a2a;
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  color: var(--color-text);
 }
 
 .modal-close {
   width: 100%;
-  padding: 12px;
+  min-height: var(--tap-size);
+  padding: var(--space-2);
   border: 0;
-  border-radius: 8px;
-  background: #222;
-  font-size: 15px;
-  color: #fff;
+  border-radius: var(--radius-sm);
+  background: var(--color-main);
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  color: var(--color-white);
   cursor: pointer;
 }
