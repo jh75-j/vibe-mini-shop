@@ -1,0 +1,251 @@
+.order-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--content-gutter);
+}
+
+.order-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-title);
+  color: var(--color-text);
+}
+
+/* 넓은 화면: 왼쪽 입력, 오른쪽 요약. 요약은 DOM 에서 먼저 나오므로 위치를 직접 정한다 */
+.order-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.order-form {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.order-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.order-label {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.order-input {
+  width: 100%;
+  height: 56px;
+  padding: 0 var(--space-3);
+  border: 2px solid var(--color-sub);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+}
+
+.order-input:focus {
+  outline: none;
+  border-color: var(--color-main);
+}
+
+/* 입력 확인에 걸린 칸: 빨간 테두리와 빨간 안내 문구 */
+.order-input.is-error,
+.order-input.is-error:focus {
+  border-color: var(--color-error);
+}
+
+.order-error {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-error);
+}
+
+/* 완료 toast: 화면 아래 가운데. 청색 바탕에 흰 글자 */
+.order-toast {
+  position: fixed;
+  bottom: var(--space-4);
+  left: 50%;
+  z-index: 10;
+  max-width: calc(100% - var(--content-gutter) * 2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  overflow-wrap: anywhere;
+  border-radius: var(--radius-sm);
+  background: var(--color-main);
+  font-weight: 700;
+  color: var(--color-white);
+  transform: translateX(-50%);
+}
+
+/* 주문 요약: header 아래에 따라다닌다 */
+.order-summary {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: calc(var(--header-height) + var(--top-banner-offset) + var(--space-3));
+  padding: var(--space-4);
+  border: 1px solid var(--color-sub);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+}
+
+/* 한 줄 요약 버튼은 휴대폰에서만 보인다 */
+.order-summary-toggle {
+  display: none;
+}
+
+.order-summary-name {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.order-summary-unit {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-small);
+  color: var(--color-text);
+}
+
+.order-qty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.order-qty-button {
+  width: var(--tap-size);
+  height: var(--tap-size);
+  border: 2px solid var(--color-main);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  font-size: var(--font-size-body);
+  line-height: 1;
+  color: var(--color-main);
+  cursor: pointer;
+}
+
+.order-qty-button:disabled {
+  border-color: var(--color-sub);
+  background: var(--color-sub);
+  color: var(--color-text);
+  cursor: not-allowed;
+}
+
+.order-qty-number {
+  min-width: var(--space-5);
+  text-align: center;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.order-summary-total {
+  margin: 0 0 var(--space-3);
+  text-align: center;
+  font-family: var(--font-title);
+  font-weight: var(--font-title-weight);
+  font-size: var(--font-size-title);
+  color: var(--color-main);
+}
+
+.order-submit {
+  width: 100%;
+  min-height: var(--tap-size);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.order-submit:hover {
+  filter: brightness(0.92);
+}
+
+/* 합계는 휴대폰 아래 고정 버튼에서만 함께 보인다 */
+.order-submit-total {
+  display: none;
+}
+
+/* 휴대폰(767px 이하): 요약은 맨 위 접이식 한 줄, 주문 버튼은 화면 아래 고정 */
+@media (max-width: 767px) {
+  .order-inner {
+    /* 아래 고정 버튼에 내용이 가려지지 않게 비워 둔다 */
+    padding-bottom: calc(var(--space-3) + var(--tap-size) + var(--space-3));
+  }
+
+  .order-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .order-summary,
+  .order-form {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .order-summary {
+    position: static;
+    padding: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .order-summary-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    width: 100%;
+    min-height: var(--tap-size);
+    padding: var(--space-2) var(--space-3);
+    border: 0;
+    background: var(--color-bg);
+    font-size: var(--font-size-body);
+    font-weight: 700;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .order-summary-body {
+    display: none;
+    padding: var(--space-3);
+    border-top: 1px solid var(--color-sub);
+  }
+
+  .order-summary-body.is-open {
+    display: block;
+  }
+
+  .order-submit {
+    position: fixed;
+    right: var(--content-gutter);
+    bottom: var(--space-3);
+    left: var(--content-gutter);
+    z-index: 5;
+    width: auto;
+  }
+
+  .order-submit-total {
+    display: inline;
+  }
+
+  /* 아래 고정 주문 버튼 위에 뜨게 한다 */
+  .order-toast {
+    right: var(--content-gutter);
+    bottom: calc(var(--space-3) + var(--tap-size) + var(--space-3));
+    left: var(--content-gutter);
+    max-width: none;
+    text-align: center;
+    transform: none;
+  }
+}

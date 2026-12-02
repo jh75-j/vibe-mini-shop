@@ -1,10 +1,341 @@
-import '../styles/Page.css'
+import { useEffect, useRef, useState } from 'react'
+import products from '../data/products.js'
+import '../styles/Order.css'
 
+// 숫자를 '9,500원' 모양으로 바꾼다
+function formatWon(value) {
+  return `${value.toLocaleString('ko-KR')}원`
+}
+
+// 주문하기 화면: 입력 칸 5개(주문자명, 연락처, 상품, 수량, 배송지)와 주문 요약.
+// 주문 버튼을 누르면 입력을 확인한다. 모두 맞으면 완료 toast를 3초 보여 주고 입력 칸을 비운다.
+// 주문 저장은 아직 없다.
 function Order() {
+  // 입력 칸 5개. 처음은 모두 빈 칸
+  const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [productId, setProductId] = useState('')
+  const [quantity, setQuantity] = useState('1')
+  const [address, setAddress] = useState('')
+
+  // 칸별 안내 문구. 처음은 비어 있다 (예: { name: '주문자명을 입력해 주세요' })
+  const [errors, setErrors] = useState({})
+
+  // 첫 번째 빈칸으로 커서를 옮길 때 쓴다
+  const inputRefs = useRef({})
+
+  // 완료 toast가 보이는 중인지, 그리고 3초 뒤 숨기는 타이머
+  const [toastOpen, setToastOpen] = useState(false)
+  const toastTimer = useRef(null)
+
+  // 화면을 떠날 때 타이머를 정리한다
+  useEffect(() => {
+    return () => clearTimeout(toastTimer.current)
+  }, [])
+
+  // 휴대폰에서 요약을 펼쳤는지 (넓은 화면에서는 항상 펼쳐 보인다)
+  const [summaryOpen, setSummaryOpen] = useState(false)
+
+  // 칸을 고치면 그 칸의 안내 문구만 지운다
+  function clearError(field) {
+    setErrors((current) => {
+      if (!current[field]) return current
+      const next = { ...current }
+      delete next[field]
+      return next
+    })
+  }
+
+  const product = products.find((item) => item.id === Number(productId))
+  const quantityNumber = Number(quantity) || 0
+  const total = product ? product.price * quantityNumber : 0
+
+  // 요약의 - / + 버튼: 1 ~ 재고 사이에서만 바뀐다
+  const canMinus = Boolean(product) && quantityNumber > 1
+  const canPlus = Boolean(product) && quantityNumber < product.stock
+
+  // 주문 버튼(submit): 칸을 화면 순서대로 확인하고, 첫 번째 문제 칸으로 커서를 옮긴다
+  function handleSubmit(event) {
+    event.preventDefault()
+
+    const found = {}
+
+    if (!name.trim()) {
+      found.name = '주문자명을 입력해 주세요'
+    }
+
+    if (!phone.trim()) {
+      found.phone = '연락처를 입력해 주세요'
+    } else if (!/^010-\d{4}-\d{4}$/.test(phone.trim())) {
+      found.phone = '연락처는 010-0000-0000 형식으로 입력해 주세요'
+    }
+
+    if (!product) {
+      found.product = '상품을 골라 주세요'
+    }
+
+    if (!quantity.trim()) {
+      found.quantity = '수량을 입력해 주세요'
+    } else if (
+      !Number.isInteger(Number(quantity)) ||
+      Number(quantity) < 1 ||
+      (product && Number(quantity) > product.stock)
+    ) {
+      found.quantity = product
+        ? `수량은 1개 이상 ${product.stock}개 이하로 입력해 주세요`
+        : '수량은 1개 이상으로 입력해 주세요'
+    }
+
+    if (!address.trim()) {
+      found.address = '배송지를 입력해 주세요'
+    }
+
+    setErrors(found)
+
+    const firstField = ['name', 'phone', 'product', 'quantity', 'address'].find(
+      (field) => found[field],
+    )
+    if (firstField) {
+      inputRefs.current[firstField].focus()
+      return
+    }
+
+    // 입력이 모두 맞다: toast를 3초 보여 주고, 사라질 때 입력 칸을 비운다
+    setToastOpen(true)
+    clearTimeout(toastTimer.current)
+    toastTimer.current = setTimeout(() => {
+      setToastOpen(false)
+      setName('')
+      setPhone('')
+      setProductId('')
+      setQuantity('1')
+      setAddress('')
+    }, 3000)
+  }
+
   return (
-    <main className="page">
-      <h1 className="page-title">주문하기</h1>
-      <p className="page-text">준비 중이에요</p>
+    <main className="order">
+      <div className="order-inner">
+        <h1 className="order-title">주문하기</h1>
+
+        <div className="order-layout">
+          {/* 주문 요약: 넓은 화면은 오른쪽에 따라오고, 휴대폰은 맨 위 접이식 한 줄 */}
+          <aside className="order-summary">
+            <button
+              type="button"
+              className="order-summary-toggle"
+              aria-expanded={summaryOpen}
+              onClick={() => setSummaryOpen(!summaryOpen)}
+            >
+              <span>
+                {product ? `${product.name} x${quantityNumber}` : '상품을 골라 주세요'}
+              </span>
+              <span>
+                {formatWon(total)} {summaryOpen ? '▴' : '▾'}
+              </span>
+            </button>
+
+            <div
+              className={
+                summaryOpen
+                  ? 'order-summary-body is-open'
+                  : 'order-summary-body'
+              }
+            >
+              <p className="order-summary-name">
+                {product ? product.name : '상품을 골라 주세요'}
+              </p>
+              <p className="order-summary-unit">
+                {product ? formatWon(product.price) : ''}
+              </p>
+
+              <div className="order-qty">
+                <button
+                  type="button"
+                  className="order-qty-button"
+                  aria-label="수량 줄이기"
+                  disabled={!canMinus}
+                  onClick={() => {
+                    setQuantity(String(quantityNumber - 1))
+                    clearError('quantity')
+                  }}
+                >
+                  -
+                </button>
+                <span className="order-qty-number" aria-live="polite">
+                  {quantityNumber}
+                </span>
+                <button
+                  type="button"
+                  className="order-qty-button"
+                  aria-label="수량 늘리기"
+                  disabled={!canPlus}
+                  onClick={() => {
+                    setQuantity(String(quantityNumber + 1))
+                    clearError('quantity')
+                  }}
+                >
+                  +
+                </button>
+              </div>
+
+              <p className="order-summary-total">합계 {formatWon(total)}</p>
+            </div>
+
+            {/* 주문 버튼: 넓은 화면은 요약 card 안, 휴대폰은 화면 아래 고정 */}
+            <button type="submit" form="order-form" className="order-submit">
+              바로 주문
+              <span className="order-submit-total"> · {formatWon(total)}</span>
+            </button>
+          </aside>
+
+          {/* noValidate: 브라우저 대신 handleSubmit 이 직접 입력을 확인한다 */}
+          <form
+            id="order-form"
+            className="order-form"
+            noValidate
+            onSubmit={handleSubmit}
+          >
+            <div className="order-field">
+              <label htmlFor="order-name" className="order-label">
+                주문자명
+              </label>
+              <input
+                id="order-name"
+                ref={(node) => (inputRefs.current.name = node)}
+                className={errors.name ? 'order-input is-error' : 'order-input'}
+                type="text"
+                autoComplete="name"
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? 'order-name-error' : undefined}
+                value={name}
+                onChange={(event) => {
+                  setName(event.target.value)
+                  clearError('name')
+                }}
+              />
+              {errors.name && (
+                <p id="order-name-error" className="order-error">
+                  {errors.name}
+                </p>
+              )}
+            </div>
+
+            <div className="order-field">
+              <label htmlFor="order-phone" className="order-label">
+                연락처
+              </label>
+              <input
+                id="order-phone"
+                ref={(node) => (inputRefs.current.phone = node)}
+                className={errors.phone ? 'order-input is-error' : 'order-input'}
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="010-0000-0000"
+                aria-invalid={Boolean(errors.phone)}
+                aria-describedby={errors.phone ? 'order-phone-error' : undefined}
+                value={phone}
+                onChange={(event) => {
+                  setPhone(event.target.value)
+                  clearError('phone')
+                }}
+              />
+              {errors.phone && (
+                <p id="order-phone-error" className="order-error">
+                  {errors.phone}
+                </p>
+              )}
+            </div>
+
+            <div className="order-field">
+              <label htmlFor="order-product" className="order-label">
+                상품
+              </label>
+              <select
+                id="order-product"
+                ref={(node) => (inputRefs.current.product = node)}
+                className={errors.product ? 'order-input is-error' : 'order-input'}
+                aria-invalid={Boolean(errors.product)}
+                aria-describedby={errors.product ? 'order-product-error' : undefined}
+                value={productId}
+                onChange={(event) => {
+                  setProductId(event.target.value)
+                  clearError('product')
+                }}
+              >
+                <option value="">상품을 골라 주세요</option>
+                {products.map((item) => (
+                  <option key={item.id} value={item.id} disabled={item.stock === 0}>
+                    {item.name} ({formatWon(item.price)})
+                    {item.stock === 0 ? ' 품절' : ''}
+                  </option>
+                ))}
+              </select>
+              {errors.product && (
+                <p id="order-product-error" className="order-error">
+                  {errors.product}
+                </p>
+              )}
+            </div>
+
+            <div className="order-field">
+              <label htmlFor="order-quantity" className="order-label">
+                수량
+              </label>
+              <input
+                id="order-quantity"
+                ref={(node) => (inputRefs.current.quantity = node)}
+                className={errors.quantity ? 'order-input is-error' : 'order-input'}
+                type="number"
+                inputMode="numeric"
+                aria-invalid={Boolean(errors.quantity)}
+                aria-describedby={errors.quantity ? 'order-quantity-error' : undefined}
+                value={quantity}
+                onChange={(event) => {
+                  setQuantity(event.target.value)
+                  clearError('quantity')
+                }}
+              />
+              {errors.quantity && (
+                <p id="order-quantity-error" className="order-error">
+                  {errors.quantity}
+                </p>
+              )}
+            </div>
+
+            <div className="order-field">
+              <label htmlFor="order-address" className="order-label">
+                배송지
+              </label>
+              <input
+                id="order-address"
+                ref={(node) => (inputRefs.current.address = node)}
+                className={errors.address ? 'order-input is-error' : 'order-input'}
+                type="text"
+                autoComplete="street-address"
+                aria-invalid={Boolean(errors.address)}
+                aria-describedby={errors.address ? 'order-address-error' : undefined}
+                value={address}
+                onChange={(event) => {
+                  setAddress(event.target.value)
+                  clearError('address')
+                }}
+              />
+              {errors.address && (
+                <p id="order-address-error" className="order-error">
+                  {errors.address}
+                </p>
+              )}
+            </div>
+          </form>
+        </div>
+      </div>
+
+      {/* 완료 toast: 화면 아래에 3초 */}
+      <div role="status" aria-live="polite">
+        {toastOpen && <p className="order-toast">주문이 접수됐어요</p>}
+      </div>
     </main>
   )
 }
