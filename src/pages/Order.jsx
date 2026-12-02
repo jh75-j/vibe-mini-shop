@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import products from '../data/products.js'
 import '../styles/Order.css'
 
@@ -9,11 +9,13 @@ function formatWon(value) {
 }
 
 // 주문하기 화면: 입력 칸 5개(주문자명, 연락처, 상품, 수량, 배송지)와 주문 요약.
-// 주문 버튼을 누르면 입력을 확인한다. 모두 맞으면 완료 toast를 3초 보여 주고 입력 칸을 비운다.
-// 주문 저장은 아직 없다.
+// 주문 버튼을 누르면 입력을 확인한다. 모두 맞으면 입력 칸 대신 주문 내용 요약을 보여 주고,
+// 완료 toast를 3초 보여 준다. 주문 저장은 아직 없다.
 function Order() {
   // 상품 modal 의 '주문하기'로 오면 고른 상품과 수량이 state 로 넘어온다. header 메뉴로 오면 없다
-  const picked = useLocation().state
+  const location = useLocation()
+  const navigate = useNavigate()
+  const picked = location.state
 
   // 입력 칸 5개. 처음은 모두 빈 칸 (modal 에서 왔다면 상품과 수량만 미리 채움)
   const [name, setName] = useState('')
@@ -36,6 +38,21 @@ function Order() {
   useEffect(() => {
     return () => clearTimeout(toastTimer.current)
   }, [])
+
+  // 접수된 주문 내용. 있으면 입력 칸 대신 요약을 보여 준다 (처음은 없음)
+  const [receipt, setReceipt] = useState(null)
+
+  // 주문이 접수돼서 우리가 주소 기록을 바꾼 경우인지 (그때는 요약을 지우지 않는다)
+  const justOrdered = useRef(false)
+
+  // header 메뉴 등으로 주문하기를 다시 누르면 입력 칸으로 돌아온다
+  useEffect(() => {
+    if (justOrdered.current) {
+      justOrdered.current = false
+      return
+    }
+    setReceipt(null)
+  }, [location.key])
 
   // 휴대폰에서 요약을 펼쳤는지 (넓은 화면에서는 항상 펼쳐 보인다)
   const [summaryOpen, setSummaryOpen] = useState(false)
@@ -102,17 +119,94 @@ function Order() {
       return
     }
 
-    // 입력이 모두 맞다: toast를 3초 보여 주고, 사라질 때 입력 칸을 비운다
+    // 입력이 모두 맞다: 주문 내용을 적어 두고 입력 칸을 비운 뒤, 요약을 보여 주고 toast를 3초 보여 준다
+    setReceipt({
+      productName: product.name,
+      quantity: quantityNumber,
+      total,
+      name: name.trim(),
+      // 개인정보 보호: 연락처 가운데 4자리는 가린다 (010-1234-5678 -> 010-****-5678)
+      phone: phone.trim().replace(/^(\d{3})-\d{4}-(\d{4})$/, '$1-****-$2'),
+      address: address.trim(),
+    })
+    setName('')
+    setPhone('')
+    setProductId('')
+    setQuantity('')
+    setAddress('')
+    window.scrollTo({ top: 0 })
+
+    // modal 에서 넘어온 상품과 수량이 주소 기록에 남아 있으면 새로고침 때 다시 채워진다. 기록에서 지운다
+    justOrdered.current = true
+    navigate(location.pathname, { replace: true, state: null })
+
     setToastOpen(true)
     clearTimeout(toastTimer.current)
-    toastTimer.current = setTimeout(() => {
-      setToastOpen(false)
-      setName('')
-      setPhone('')
-      setProductId('')
-      setQuantity('')
-      setAddress('')
-    }, 3000)
+    toastTimer.current = setTimeout(() => setToastOpen(false), 3000)
+  }
+
+  // 완료 toast: 화면 아래에 3초 (입력 화면과 요약 화면 모두에서 보인다)
+  const toast = (
+    <div role="status" aria-live="polite">
+      {toastOpen && <p className="order-toast">주문이 접수됐어요</p>}
+    </div>
+  )
+
+  // 주문이 접수되면 입력 칸 대신 주문 내용 요약
+  if (receipt) {
+    const rows = [
+      ['주문자명', receipt.name],
+      ['연락처', receipt.phone],
+      ['상품', receipt.productName],
+      ['수량', `${receipt.quantity}개`],
+      ['합계', formatWon(receipt.total)],
+      ['배송지', receipt.address],
+    ]
+
+    return (
+      <main className="order order-done">
+        <div className="order-inner">
+          <h1 className="order-title">주문이 접수됐어요</h1>
+
+          <div className="order-done-body">
+            <dl className="order-receipt">
+              {rows.map(([label, value]) => (
+                <div
+                  key={label}
+                  className={
+                    label === '합계'
+                      ? 'order-receipt-row is-total'
+                      : 'order-receipt-row'
+                  }
+                >
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            {/* 휴대폰에서도 아래 고정 막대 없이 요약 바로 아래에 둔다 */}
+            <div className="order-receipt-actions">
+              <Link to="/" className="order-receipt-link">
+                계속 둘러보기
+              </Link>
+              <button
+                type="button"
+                className="order-receipt-button"
+                onClick={() => {
+                  setReceipt(null)
+                  window.scrollTo({ top: 0 })
+                }}
+              >
+                새로 주문하기
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {toast}
+      </main>
+    )
   }
 
   return (
@@ -371,10 +465,7 @@ function Order() {
         </div>
       </div>
 
-      {/* 완료 toast: 화면 아래에 3초 */}
-      <div role="status" aria-live="polite">
-        {toastOpen && <p className="order-toast">주문이 접수됐어요</p>}
-      </div>
+      {toast}
     </main>
   )
 }
