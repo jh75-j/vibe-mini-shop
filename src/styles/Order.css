@@ -82,6 +82,24 @@
   transform: translateX(-50%);
 }
 
+/* 입력 칸 쪽 수량 선택: 요약의 수량과 같은 버튼 모양, 아래에 합계 */
+.order-field .order-qty {
+  margin-bottom: 0;
+}
+
+.order-qty-number.is-error {
+  color: var(--color-error);
+}
+
+.order-qty-total {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-title);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-title-weight);
+  color: var(--color-main);
+}
+
 /* 주문 요약: header 아래에 따라다닌다 */
 .order-summary {
   grid-column: 2;

@@ -78,16 +78,14 @@ function Order() {
       found.product = '상품을 골라 주세요'
     }
 
-    if (!quantity.trim()) {
-      found.quantity = '수량을 입력해 주세요'
-    } else if (
-      !Number.isInteger(Number(quantity)) ||
-      Number(quantity) < 1 ||
-      (product && Number(quantity) > product.stock)
+    // 수량은 - / + 로만 바뀌어서 1 ~ 재고 사이다. 상품을 안 골랐으면 상품 안내가 대신한다
+    if (
+      product &&
+      (!Number.isInteger(Number(quantity)) ||
+        Number(quantity) < 1 ||
+        Number(quantity) > product.stock)
     ) {
-      found.quantity = product
-        ? `수량은 1개 이상 ${product.stock}개 이하로 입력해 주세요`
-        : '수량은 1개 이상으로 입력해 주세요'
+      found.quantity = `수량은 1개 이상 ${product.stock}개 이하로 골라 주세요`
     }
 
     if (!address.trim()) {
@@ -112,7 +110,7 @@ function Order() {
       setName('')
       setPhone('')
       setProductId('')
-      setQuantity('1')
+      setQuantity('')
       setAddress('')
     }, 3000)
   }
@@ -264,8 +262,11 @@ function Order() {
                 aria-describedby={errors.product ? 'order-product-error' : undefined}
                 value={productId}
                 onChange={(event) => {
+                  // 상품을 바꾸면 수량은 1로 돌아간다 (상품을 안 고른 상태면 빈 칸)
                   setProductId(event.target.value)
+                  setQuantity(event.target.value ? '1' : '')
                   clearError('product')
+                  clearError('quantity')
                 }}
               >
                 <option value="">상품을 골라 주세요</option>
@@ -284,23 +285,54 @@ function Order() {
             </div>
 
             <div className="order-field">
-              <label htmlFor="order-quantity" className="order-label">
+              <span id="order-quantity-label" className="order-label">
                 수량
-              </label>
-              <input
-                id="order-quantity"
-                ref={(node) => (inputRefs.current.quantity = node)}
-                className={errors.quantity ? 'order-input is-error' : 'order-input'}
-                type="number"
-                inputMode="numeric"
-                aria-invalid={Boolean(errors.quantity)}
-                aria-describedby={errors.quantity ? 'order-quantity-error' : undefined}
-                value={quantity}
-                onChange={(event) => {
-                  setQuantity(event.target.value)
-                  clearError('quantity')
-                }}
-              />
+              </span>
+              {/* 상품 modal 의 수량 선택과 같은 모양: [-] 숫자 [+] 아래에 합계 */}
+              <div
+                className="order-qty"
+                role="group"
+                aria-labelledby="order-quantity-label"
+              >
+                <button
+                  type="button"
+                  className="order-qty-button"
+                  aria-label="수량 줄이기"
+                  disabled={!canMinus}
+                  onClick={() => {
+                    setQuantity(String(quantityNumber - 1))
+                    clearError('quantity')
+                  }}
+                >
+                  -
+                </button>
+                <span
+                  ref={(node) => (inputRefs.current.quantity = node)}
+                  tabIndex={-1}
+                  className={
+                    errors.quantity
+                      ? 'order-qty-number is-error'
+                      : 'order-qty-number'
+                  }
+                  aria-live="polite"
+                  aria-describedby={errors.quantity ? 'order-quantity-error' : undefined}
+                >
+                  {quantityNumber}
+                </span>
+                <button
+                  type="button"
+                  className="order-qty-button"
+                  aria-label="수량 늘리기"
+                  disabled={!canPlus}
+                  onClick={() => {
+                    setQuantity(String(quantityNumber + 1))
+                    clearError('quantity')
+                  }}
+                >
+                  +
+                </button>
+              </div>
+              <p className="order-qty-total">합계 {formatWon(total)}</p>
               {errors.quantity && (
                 <p id="order-quantity-error" className="order-error">
                   {errors.quantity}
