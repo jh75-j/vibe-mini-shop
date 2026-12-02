@@ -59,7 +59,7 @@
   margin: 0 0 var(--space-2);
   font-family: var(--font-title);
   font-size: var(--font-size-body);
-  font-weight: 400;
+  font-weight: var(--font-title-weight);
   color: var(--color-main);
 }
 
@@ -126,7 +126,7 @@
   text-align: center;
   font-family: var(--font-title);
   font-size: var(--font-size-body);
-  font-weight: 400;
+  font-weight: var(--font-title-weight);
   color: var(--color-main);
 }
 
@@ -136,6 +136,26 @@
   font-size: var(--font-size-small);
   font-weight: 700;
   color: var(--color-text);
+}
+
+/* 주문하기: 노랑 주문 버튼. 품절이면 선로 회색 비활성 */
+.modal-order {
+  width: 100%;
+  min-height: var(--tap-size);
+  margin-bottom: var(--space-2);
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.modal-order:disabled {
+  background: var(--color-sub);
+  cursor: not-allowed;
 }
 
 .modal-close {

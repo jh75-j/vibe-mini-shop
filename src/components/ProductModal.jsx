@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import '../styles/ProductModal.css'
 
 // 상품 상세 정보를 보여 주는 modal
@@ -20,6 +21,7 @@ function ProductModal({ product, onClose }) {
     }
   }, [onClose])
 
+  const navigate = useNavigate()
   const soldOut = product.stock === 0
 
   // 고른 수량 (처음은 1). modal 을 닫으면 컴포넌트가 사라지므로 다시 열면 1부터 시작한다
@@ -28,6 +30,14 @@ function ProductModal({ product, onClose }) {
   // 어두운 배경(바깥)을 눌렀을 때만 닫는다. modal 안쪽을 눌러서는 닫히지 않는다.
   function handleBackdropClick(event) {
     if (event.target === event.currentTarget) onClose()
+  }
+
+  // '주문하기': modal 을 닫고, 고른 상품과 수량을 들고 주문하기 화면으로 간다
+  function handleOrder() {
+    onClose()
+    navigate('/order', {
+      state: { productId: String(product.id), quantity: String(quantity) },
+    })
   }
 
   return (
@@ -98,6 +108,15 @@ function ProductModal({ product, onClose }) {
               합계 {(product.price * quantity).toLocaleString('ko-KR')}원
             </p>
           )}
+
+          <button
+            type="button"
+            className="modal-order"
+            disabled={soldOut}
+            onClick={handleOrder}
+          >
+            주문하기
+          </button>
 
           <button type="button" className="modal-close" onClick={onClose}>
             닫기

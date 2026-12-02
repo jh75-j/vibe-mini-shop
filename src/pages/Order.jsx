@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import products from '../data/products.js'
 import '../styles/Order.css'
 
@@ -11,11 +12,14 @@ function formatWon(value) {
 // 주문 버튼을 누르면 입력을 확인한다. 모두 맞으면 완료 toast를 3초 보여 주고 입력 칸을 비운다.
 // 주문 저장은 아직 없다.
 function Order() {
-  // 입력 칸 5개. 처음은 모두 빈 칸
+  // 상품 modal 의 '주문하기'로 오면 고른 상품과 수량이 state 로 넘어온다. header 메뉴로 오면 없다
+  const picked = useLocation().state
+
+  // 입력 칸 5개. 처음은 모두 빈 칸 (modal 에서 왔다면 상품과 수량만 미리 채움)
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
-  const [productId, setProductId] = useState('')
-  const [quantity, setQuantity] = useState('1')
+  const [productId, setProductId] = useState(picked?.productId ?? '')
+  const [quantity, setQuantity] = useState(picked?.quantity ?? '')
   const [address, setAddress] = useState('')
 
   // 칸별 안내 문구. 처음은 비어 있다 (예: { name: '주문자명을 입력해 주세요' })
