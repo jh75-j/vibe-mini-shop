@@ -15,7 +15,9 @@
 
 /* 글꼴 */
 :root {
-  --font-title: 'Black Han Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  /* 제목용: 본문용과 같은 글꼴을 굵게(700) 쓴다. 너무 굵은 글꼴은 글자가 뭉쳐 보여서 쓰지 않는다 */
+  --font-title: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-title-weight: 700;
   --font-body: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 }
 
@@ -112,13 +114,13 @@ body {
   background: var(--color-bg);
 }
 
-/* 제목은 제목용 글꼴. Black Han Sans 는 글꼴 자체가 굵어서 굵기는 400 으로 둔다 */
+/* 제목은 제목용 글꼴과 굵기 */
 h1,
 h2,
 h3,
 h4 {
   font-family: var(--font-title);
-  font-weight: 400;
+  font-weight: var(--font-title-weight);
   line-height: 1.3;
 }
 
