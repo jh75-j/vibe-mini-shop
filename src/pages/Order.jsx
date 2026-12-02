@@ -184,11 +184,14 @@ function Order() {
               <p className="order-summary-total">합계 {formatWon(total)}</p>
             </div>
 
-            {/* 주문 버튼: 넓은 화면은 요약 card 안, 휴대폰은 화면 아래 고정 */}
-            <button type="submit" form="order-form" className="order-submit">
-              바로 주문
-              <span className="order-submit-total"> · {formatWon(total)}</span>
-            </button>
+            {/* 주문 버튼: 넓은 화면은 요약 card 안, 휴대폰은 화면 아래 고정 막대 (왼쪽 합계, 오른쪽 버튼) */}
+            <div className="order-bar">
+              <p className="order-bar-total">합계 {formatWon(total)}</p>
+              <button type="submit" form="order-form" className="order-submit">
+                <span className="order-submit-pc">바로 주문</span>
+                <span className="order-submit-mobile">주문하기</span>
+              </button>
+            </div>
           </aside>
 
           {/* noValidate: 브라우저 대신 handleSubmit 이 직접 입력을 확인한다 */}

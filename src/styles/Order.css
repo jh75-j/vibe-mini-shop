@@ -84,6 +84,7 @@
 
 /* 입력 칸 쪽 수량 선택: 요약의 수량과 같은 버튼 모양, 아래에 합계 */
 .order-field .order-qty {
+  justify-content: flex-start;
   margin-bottom: 0;
 }
 
@@ -93,7 +94,7 @@
 
 .order-qty-total {
   margin: 0;
-  text-align: center;
+  text-align: left;
   font-family: var(--font-title);
   font-size: var(--font-size-body);
   font-weight: var(--font-title-weight);
@@ -188,16 +189,17 @@
   filter: brightness(0.92);
 }
 
-/* 합계는 휴대폰 아래 고정 버튼에서만 함께 보인다 */
-.order-submit-total {
+/* 넓은 화면: 합계는 요약 card 에 있으므로 막대의 합계와 '주문하기' 글자는 숨긴다 */
+.order-bar-total,
+.order-submit-mobile {
   display: none;
 }
 
-/* 휴대폰(767px 이하): 요약은 맨 위 접이식 한 줄, 주문 버튼은 화면 아래 고정 */
+/* 휴대폰(767px 이하): 요약 card 는 없애고, 합계와 주문 버튼은 화면 아래 고정 막대 한 줄 */
 @media (max-width: 767px) {
-  .order-inner {
-    /* 아래 고정 버튼에 내용이 가려지지 않게 비워 둔다 */
-    padding-bottom: calc(var(--space-3) + var(--tap-size) + var(--space-3));
+  :root {
+    /* 막대 높이 (위 선 1px + 위아래 여백 + 버튼). 아이폰 홈 막대 영역은 따로 더한다 */
+    --order-bar-height: calc(1px + var(--space-3) + var(--tap-size) + var(--space-3));
   }
 
   .order-layout {
@@ -205,62 +207,85 @@
     gap: var(--space-4);
   }
 
-  .order-summary,
   .order-form {
     grid-column: 1;
     grid-row: auto;
   }
 
+  /* 요약 card 는 상자 없이 안의 막대만 남긴다 */
   .order-summary {
-    position: static;
-    padding: 0;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
+    display: contents;
   }
 
-  .order-summary-toggle {
+  .order-summary-toggle,
+  .order-summary-body,
+  .order-summary-body.is-open {
+    display: none;
+  }
+
+  /* 합계는 막대에 한 번만 */
+  .order-qty-total {
+    display: none;
+  }
+
+  .order-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 5;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-    width: 100%;
-    min-height: var(--tap-size);
-    padding: var(--space-2) var(--space-3);
-    border: 0;
-    background: var(--color-bg);
-    font-size: var(--font-size-body);
-    font-weight: 700;
-    color: var(--color-text);
-    cursor: pointer;
-  }
-
-  .order-summary-body {
-    display: none;
-    padding: var(--space-3);
+    gap: var(--space-3);
+    padding: var(--space-3) var(--content-gutter)
+      calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--color-sub);
+    background: var(--color-bg);
   }
 
-  .order-summary-body.is-open {
+  .order-bar-total {
     display: block;
+    flex: none;
+    margin: 0;
+    white-space: nowrap;
+    font-family: var(--font-title);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-title-weight);
+    color: var(--color-main);
   }
 
   .order-submit {
-    position: fixed;
-    right: var(--content-gutter);
-    bottom: var(--space-3);
-    left: var(--content-gutter);
-    z-index: 5;
+    flex: 1;
     width: auto;
   }
 
-  .order-submit-total {
+  .order-submit-pc {
+    display: none;
+  }
+
+  .order-submit-mobile {
     display: inline;
   }
 
-  /* 아래 고정 주문 버튼 위에 뜨게 한다 */
+  /* 마지막 칸과 footer 글자가 막대에 가려지지 않게 footer 아래를 비운다 */
+  .order ~ .footer {
+    padding-bottom: calc(var(--order-bar-height) + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* 칸으로 커서가 갈 때 칸과 빨간 안내 문구가 막대 위에 보이게 한다 */
+  .order-input,
+  .order-qty-number {
+    scroll-margin-bottom: calc(
+      var(--order-bar-height) + env(safe-area-inset-bottom, 0px) + var(--space-5)
+    );
+  }
+
+  /* toast 는 막대 위에 뜬다 */
   .order-toast {
     right: var(--content-gutter);
-    bottom: calc(var(--space-3) + var(--tap-size) + var(--space-3));
+    bottom: calc(
+      var(--order-bar-height) + env(safe-area-inset-bottom, 0px) + var(--space-3)
+    );
     left: var(--content-gutter);
     max-width: none;
     text-align: center;
