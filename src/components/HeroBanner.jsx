@@ -4,6 +4,9 @@ import '../styles/HeroBanner.css'
 // 다음에 만들 상품 목록 영역에 id="product-list" 를 붙이면 그곳으로 이동한다.
 const PRODUCT_LIST_ID = 'product-list'
 
+// 배경 사진: public/images/hero.png. 배포 주소에서도 보이도록 BASE_URL 을 앞에 붙인다
+const HERO_IMAGE = `${import.meta.env.BASE_URL}images/hero.png`
+
 // '바로 찾기' 버튼으로 보여 줄 카테고리 (상품 목록의 tab 이름과 같다)
 const QUICK_CATEGORIES = ['생활', '주방', '문구']
 
@@ -26,7 +29,10 @@ function HeroBanner({ onQuickFind }) {
   }
 
   return (
-    <section className="hero">
+    <section
+      className="hero"
+      style={{ '--hero-image': `url(${HERO_IMAGE})` }}
+    >
       <div className="hero-inner">
         <h1 className="hero-title">가입 없이 바로 주문해요</h1>
         <p className="hero-desc">

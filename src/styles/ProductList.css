@@ -168,7 +168,19 @@
   position: relative;
   aspect-ratio: 1 / 1;
   border-radius: var(--radius-lg);
+  overflow: hidden;
   background: var(--color-sub);
+}
+
+/* 사진: 1:1 상자를 꽉 채우되 찌그러지지 않게 자른다 */
+.product-card-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .product-card-soldout {
@@ -206,7 +218,7 @@
   margin: 0;
   font-family: var(--font-title);
   font-size: var(--font-size-body);
-  font-weight: 400;
+  font-weight: var(--font-title-weight);
   color: var(--color-main);
 }
 

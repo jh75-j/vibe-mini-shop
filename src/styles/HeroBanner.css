@@ -6,12 +6,16 @@
   min-height: 60vh;
   display: flex;
   align-items: center;
-  /* 왼쪽 위 선로 회색에서 오른쪽 아래 배경색으로 부드럽게 */
-  background: linear-gradient(
-    135deg,
-    var(--color-sub) 0%,
-    var(--color-bg) 100%
-  );
+  /* 맨 위: 글자가 잘 읽히게 어두운 막(overlay). 그 아래: hero 사진.
+     맨 아래: 사진이 없을 때 보이는 선로 회색에서 배경색으로 가는 바탕 */
+  background-image:
+    linear-gradient(var(--color-overlay), var(--color-overlay)),
+    var(--hero-image, none),
+    linear-gradient(135deg, var(--color-sub) 0%, var(--color-bg) 100%);
+  background-position: center;
+  background-repeat: no-repeat;
+  /* 사진은 찌그러지지 않게 꽉 채워 자른다 */
+  background-size: cover;
 }
 
 .hero-inner {
@@ -26,14 +30,14 @@
   margin: 0 0 var(--space-3);
   font-size: var(--font-size-hero);
   line-height: 1.25;
-  color: var(--color-main);
+  /* 어두운 막 위라서 흰 글자 */
+  color: var(--color-white);
 }
 
 .hero-desc {
   margin: 0;
   font-size: var(--font-size-body);
-  letter-spacing: -1px;
-  color: var(--color-text);
+  color: var(--color-white);
 }
 
 /* CTA 버튼: key visual 영역의 오른쪽 아래.
@@ -80,7 +84,7 @@
 .hero-quick-label {
   margin-right: var(--space-1);
   font-size: var(--font-size-small);
-  color: var(--color-text);
+  color: var(--color-white);
 }
 
 /* 누르기 쉽게 높이 48px */
